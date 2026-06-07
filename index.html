@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuildWithHari Academy</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#020617;color:white}
+button{border:none;cursor:pointer}
+input,textarea{width:100%;padding:15px;margin:10px 0;border:none;border-radius:14px;background:#1e293b;color:white;outline:none}
+
+.login-page{position:fixed;top:0;left:0;width:100%;height:100vh;z-index:99999;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle,#38bdf850,transparent 35%),#020617;padding:20px;overflow-y:auto}
+.login-box{max-width:420px;width:100%;background:#0f172a;padding:40px;border-radius:28px;border:1px solid #334155;box-shadow:0 0 35px #38bdf855}
+.login-box h1{text-align:center}.login-box span,.title span{color:#38bdf8}
+.login-box p{text-align:center;color:#94a3b8;margin:15px 0}
+.login-btn,.main-btn{width:100%;padding:15px;border-radius:25px;background:#38bdf8;color:#020617;font-weight:bold}
+.demo{margin-top:20px;background:#020617;padding:15px;border-radius:15px;color:#cbd5e1}
+
+.app{display:none}
+.sidebar{position:fixed;left:0;top:0;width:270px;height:100vh;background:#0f172a;border-right:1px solid #1e293b;padding:25px 18px;overflow:auto;z-index:99}
+.logo{text-align:center;font-size:24px;font-weight:bold;margin-bottom:35px}.logo span{color:#38bdf8}
+.sidebar a{display:flex;gap:12px;align-items:center;padding:15px;margin-bottom:12px;border-radius:14px;color:#cbd5e1;text-decoration:none;cursor:pointer}
+.sidebar a:hover,.sidebar a.active{background:#1e293b;color:#38bdf8}
+.logout{background:#ef4444!important;color:white!important}
+
+.main{margin-left:270px;padding:30px}
+.topbar{background:#0f172a;border:1px solid #1e293b;border-radius:22px;padding:22px;display:flex;justify-content:space-between;margin-bottom:30px}
+.menu-btn{display:none;font-size:25px}
+.section{display:none}.section.active{display:block}
+.title{font-size:34px;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:25px}
+
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:24px;padding:25px}
+.card:hover{box-shadow:0 0 25px #38bdf833}
+.card i{font-size:36px;color:#38bdf8;margin-bottom:15px}
+.card p{color:#94a3b8;line-height:1.6;margin:10px 0}
+.card h2{color:#38bdf8;font-size:42px}
+
+.small-btn{display:inline-block;text-decoration:none;padding:12px 18px;border-radius:20px;background:#38bdf8;color:#020617;font-weight:bold;margin-top:12px}
+.delete-btn{background:#ef4444;color:white}.done-btn{background:#22c55e;color:white}
+.progress-box{height:14px;background:#1e293b;border-radius:20px;overflow:hidden;margin-top:12px}.progress{height:100%;width:0%;background:#38bdf8}
+
+.video-layout{display:grid;grid-template-columns:2fr 1fr;gap:25px}
+.video-box,.lesson-list{background:#0f172a;border:1px solid #1e293b;border-radius:25px;padding:20px}
+iframe{width:100%;height:420px;border:none;border-radius:18px}.lesson-item{background:#1e293b;padding:15px;border-radius:15px;margin-bottom:12px;cursor:pointer}
+.lesson-item h4{color:#38bdf8}.lesson-item p{color:#cbd5e1;font-size:14px}
+
+.profile-img{width:120px;height:120px;border-radius:50%;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:45px;color:#38bdf8;margin-bottom:20px}
+.search-box{max-width:500px;margin-bottom:25px}.quiz-option{width:100%;padding:15px;margin:10px 0;border-radius:15px;background:#1e293b;color:white;text-align:left;font-size:16px}
+.quiz-option:hover{background:#38bdf8;color:#020617}.note-card{display:flex;justify-content:space-between;gap:15px;align-items:center}
+
+.result-card{background:linear-gradient(135deg,#0f172a,#111827);padding:35px;border-radius:25px;text-align:center;border:1px solid #334155;box-shadow:0 0 35px rgba(56,189,248,.18)}
+.result-top{background:linear-gradient(135deg,#0ea5e9,#2563eb);padding:20px;border-radius:20px;text-align:center;font-size:24px;font-weight:bold;box-shadow:0 0 30px rgba(56,189,248,.35)}
+.result-grade{font-size:65px;margin-bottom:10px}.result-score{font-size:42px;color:#38bdf8;margin-bottom:20px}
+.result-stats{margin-top:25px;display:flex;justify-content:center;gap:15px;flex-wrap:wrap}.result-stat{background:#1e293b;padding:15px 25px;border-radius:15px;color:#cbd5e1}
+
+.chat-box{height:360px;overflow-y:auto;background:#020617;border:1px solid #334155;border-radius:20px;padding:18px;margin-bottom:15px}
+.chat-row{margin-bottom:12px}.chat-row.user{text-align:right}.chat-row.bot{text-align:left}
+.chat-bubble{display:inline-block;padding:12px 16px;border-radius:18px;max-width:75%;line-height:1.5}
+.chat-row.user .chat-bubble{background:#38bdf8;color:#020617}.chat-row.bot .chat-bubble{background:#1e293b;color:white}
+.roadmap-step{position:relative;overflow:hidden}.roadmap-step:before{content:"";position:absolute;left:0;top:0;width:6px;height:100%;background:#38bdf8}
+
+
+.challenge-badge{display:inline-block;background:#1e293b;color:#cbd5e1;padding:10px 14px;border-radius:14px;margin:6px 6px 0 0;border:1px solid #334155}
+.challenge-rank{background:#1e293b;padding:14px;border-radius:14px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.forum-post{background:#0f172a;border:1px solid #1e293b;border-radius:20px;padding:20px;margin-bottom:15px}
+.forum-meta{color:#94a3b8;font-size:14px;margin:8px 0 14px}
+.forum-reply{background:#1e293b;padding:12px;border-radius:12px;margin:8px 0;color:#cbd5e1}
+.like-btn{background:#1e293b;color:white;border-radius:14px;padding:10px 14px;margin-top:10px}
+.like-btn:hover{background:#38bdf8;color:#020617}
+
+.certificate{max-width:900px;margin:auto;background:white;color:#020617;padding:50px;border-radius:20px;text-align:center;border:12px solid #38bdf8}
+.certificate h1{font-size:42px}.certificate h2{font-size:34px;margin:25px 0;color:#0ea5e9}.cert-actions{max-width:900px;margin:25px auto;display:flex;gap:15px}
+
+@media(max-width:900px){.sidebar{left:-280px;transition:.3s}.sidebar.show{left:0}.main{margin-left:0;padding:18px}.menu-btn{display:block}.video-layout{grid-template-columns:1fr}iframe{height:250px}.cert-actions,.note-card{flex-direction:column;align-items:flex-start}.title{font-size:30px}.result-grade{font-size:52px}.result-score{font-size:34px}}
+@media print{body *{visibility:hidden}.certificate,.certificate *{visibility:visible}.certificate{position:absolute;left:0;top:0;width:100%}}
+
+/* MENTOR FEEDBACK UI */
+.feedback-card{background:#1e293b;padding:16px;border-radius:16px;margin-bottom:14px;border:1px solid #334155}
+.feedback-card h3{color:#38bdf8;margin-bottom:8px}
+.feedback-status{display:inline-block;padding:7px 12px;border-radius:20px;background:#334155;color:#cbd5e1;font-size:13px;margin:8px 0}
+.feedback-message{background:#020617;border-left:4px solid #38bdf8;padding:14px;border-radius:12px;margin-top:10px;color:#cbd5e1}
+.feedback-actions textarea{min-height:90px}
+
+
+/* DAILY QUIZ RECTANGLE UI */
+#quiz .card{
+width:100% !important;
+max-width:1200px !important;
+margin:auto !important;
+padding:35px !important;
+border-radius:14px !important;
+background:#0f172a !important;
+border:1px solid #1e293b !important;
+}
+#dailyStatus{width:100%;margin:20px 0;}
+#dailyStatus .result-top{
+width:100%;
+border-radius:12px !important;
+padding:20px !important;
+font-size:28px !important;
+}
+#quizBox{width:100%;}
+#quizBox .result-card{
+width:100% !important;
+max-width:none !important;
+padding:35px !important;
+border-radius:12px !important;
+}
+#quizBox .result-grade{font-size:80px !important;}
+#quizBox .result-score{font-size:38px !important;}
+#quizQuestion{font-size:32px;margin-bottom:20px;}
+#quiz .quiz-option{
+width:100%;
+padding:16px !important;
+margin-bottom:12px;
+border-radius:10px;
+font-size:18px !important;
+}
+#todayScore,#quizScore{font-size:40px;color:#38bdf8;}
+@media(max-width:768px){
+#quiz .card{padding:20px !important;}
+#quizBox .result-grade{font-size:50px !important;}
+#quizBox .result-score{font-size:26px !important;}
+#quizQuestion{font-size:22px;}
+#quiz .quiz-option{font-size:15px !important;}
+#dailyStatus .result-top{font-size:20px !important;}
+}
+
+
+/* AUTH REGISTER + ADMIN LOCK */
+.auth-switch{display:flex;gap:10px;margin:20px 0}
+.auth-switch button{flex:1;padding:12px;border-radius:20px;background:#1e293b;color:white;font-weight:bold}
+.auth-switch button.active{background:#38bdf8;color:#020617}
+.auth-form{display:none}.auth-form.active{display:block}
+.admin-lock{max-width:520px;margin:auto;text-align:center;background:#0f172a;border:1px solid #334155;border-radius:24px;padding:35px;box-shadow:0 0 30px rgba(56,189,248,.15)}
+.admin-lock i{font-size:50px;color:#38bdf8;margin-bottom:18px}
+.admin-pass-box{display:flex;gap:10px;margin-top:18px}
+.admin-pass-box input{margin:0}
+@media(max-width:600px){.admin-pass-box{flex-direction:column}}
+
+/* STUDENT DETAILS VIEW */
+.details-header{
+background:linear-gradient(135deg,#0f172a,#1e293b);
+border:1px solid #334155;
+border-radius:24px;
+padding:28px;
+margin-bottom:25px;
+}
+.details-header h2{color:#38bdf8;font-size:34px;margin-bottom:10px}
+.details-pill{display:inline-block;background:#1e293b;padding:10px 14px;border-radius:20px;margin:6px 6px 6px 0;color:#cbd5e1}
+.details-list{background:#1e293b;padding:14px;border-radius:14px;margin-bottom:12px}
+.details-list p{color:#cbd5e1;margin:6px 0}
+
+
+/* ADMIN ANALYTICS DASHBOARD */
+.analytics-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#0f172a,#111827);border:1px solid #1e293b;border-radius:24px;padding:25px}
+.analytics-card:before{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;background:rgba(56,189,248,.13);border-radius:50%}
+.analytics-card i{font-size:34px;color:#38bdf8;margin-bottom:14px}
+.analytics-card h2{font-size:38px;color:#38bdf8;margin-bottom:6px}
+.analytics-card p{color:#94a3b8}
+.analytics-chart{background:#0f172a;border:1px solid #1e293b;border-radius:24px;padding:25px;min-height:300px}
+.bar-chart{display:flex;align-items:flex-end;gap:14px;height:210px;margin-top:25px;border-bottom:1px solid #334155;border-left:1px solid #334155;padding:10px}
+.bar-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;height:100%}
+.bar{width:100%;max-width:45px;background:linear-gradient(180deg,#38bdf8,#2563eb);border-radius:10px 10px 0 0;min-height:8px;box-shadow:0 0 18px rgba(56,189,248,.25)}
+.bar-label{font-size:12px;color:#94a3b8;text-align:center}
+.bar-value{font-size:12px;color:#e2e8f0;font-weight:bold}
+.revenue-row{display:flex;align-items:center;justify-content:space-between;background:#1e293b;border-radius:14px;padding:14px;margin-top:12px}
+.revenue-row span{color:#cbd5e1}
+.revenue-row b{color:#38bdf8}
+@media(max-width:768px){.bar-chart{gap:8px}.bar-label{font-size:10px}.analytics-card h2{font-size:30px}}
+
+
+/* CODE EDITOR + PUBLIC PORTFOLIO */
+.editor-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.editor-panel{background:#0f172a;border:1px solid #1e293b;border-radius:20px;padding:18px}
+.editor-panel textarea{min-height:160px;font-family:Consolas,monospace;font-size:14px;resize:vertical}
+.preview-frame{width:100%;height:430px;background:white;border:none;border-radius:18px}
+.portfolio-hero{background:radial-gradient(circle at top left,rgba(56,189,248,.22),transparent 35%),linear-gradient(135deg,#0f172a,#111827);border:1px solid #334155;border-radius:28px;padding:35px;display:flex;gap:25px;align-items:center;flex-wrap:wrap}
+.portfolio-avatar{width:110px;height:110px;border-radius:50%;background:#1e293b;color:#38bdf8;display:flex;align-items:center;justify-content:center;font-size:46px;border:3px solid #38bdf8}
+.portfolio-pill{display:inline-block;background:#1e293b;border:1px solid #334155;border-radius:999px;padding:9px 14px;margin:6px 6px 0 0;color:#cbd5e1}
+.public-project{background:#1e293b;border:1px solid #334155;border-radius:18px;padding:18px;margin-bottom:14px}
+@media(max-width:900px){.editor-layout{grid-template-columns:1fr}.preview-frame{height:300px}}
+
+/* DAILY LOGIN REWARD + NOTES BOOKMARK */
+.reward-card{background:linear-gradient(135deg,#0f172a,#111827);border:1px solid #334155;border-radius:24px;padding:28px;box-shadow:0 0 30px rgba(56,189,248,.12)}
+.reward-big{font-size:48px;color:#38bdf8;margin:10px 0}
+.bookmark-btn{background:#ec4899!important;color:white!important;margin-left:8px}
+.bookmark-item{background:#1e293b;padding:16px;border-radius:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+
+
+/* ADMIN MANAGED TIMELINE + GOALS */
+.timeline-wrap{position:relative;margin-top:18px}
+.timeline-item{display:flex;gap:16px;align-items:flex-start;background:#0f172a;border:1px solid #1e293b;border-radius:18px;padding:18px;margin-bottom:14px}
+.timeline-dot{min-width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1e293b;color:#94a3b8;font-weight:bold}
+.timeline-item.done .timeline-dot{background:#22c55e;color:white}
+.timeline-item.active .timeline-dot{background:#38bdf8;color:#020617}
+.timeline-item.locked{opacity:.65}
+.timeline-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.goal-card{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;background:#1e293b;padding:16px;border-radius:16px;margin-bottom:12px}
+.goal-card.done{border:1px solid #22c55e;background:rgba(34,197,94,.12)}
+.goal-meta{color:#94a3b8;font-size:14px;margin-top:5px}
+.admin-mini-list{background:#1e293b;padding:14px;border-radius:14px;margin-bottom:12px}
+.admin-mini-list p{color:#94a3b8;margin:6px 0}
+
+</style>
+</head>
+<body>
+
+<div class="login-page" id="loginPage">
+<div class="login-box">
+<h1>BuildWithHari <span>Academy</span></h1>
+<p id="authSubTitle">Login to continue learning coding</p>
+
+<div class="auth-switch">
+<button id="loginTab" class="active" onclick="showAuth('login')">Login</button>
+<button id="registerTab" onclick="showAuth('register')">Register</button>
+</div>
+
+<div id="loginForm" class="auth-form active">
+<input id="username" placeholder="Student ID or Email">
+<input id="password" type="password" placeholder="Password">
+<button class="login-btn" onclick="login()">Login</button>
+<div class="demo">Demo Login: <b>STU1001</b> / <b>1234</b><br>Admin Password: <b>admin123</b></div>
+</div>
+
+<div id="registerForm" class="auth-form">
+<input id="regName" placeholder="Student Name">
+<input id="regEmail" placeholder="Email">
+<input id="regPhone" placeholder="Phone Number">
+<input id="regUsername" placeholder="Create Username">
+<input id="regPassword" type="password" placeholder="Create Password">
+<button class="login-btn" onclick="registerStudent()">Create Account</button>
+<div class="demo">After register, use your unique Student ID and password to login.</div>
+</div>
+</div>
+</div>
+
+<div class="app" id="app">
+<div class="sidebar" id="sidebar">
+<div class="logo">BuildWithHari <span>Academy</span></div>
+<a class="active" onclick="showPage('dashboard',this)"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+<a onclick="showPage('profile',this)"><i class="fa-solid fa-user"></i> Profile</a>
+<a onclick="showPage('courses',this)"><i class="fa-solid fa-book"></i> Courses</a>
+<a onclick="showPage('video',this)"><i class="fa-solid fa-play"></i> Course Video</a>
+<a onclick="showPage('notes',this)"><i class="fa-solid fa-file-arrow-down"></i> Notes</a>
+<a onclick="showPage('dailyReward',this)"><i class="fa-solid fa-gift"></i> Daily Reward</a>
+<a onclick="showPage('bookmarks',this)"><i class="fa-solid fa-bookmark"></i> Bookmarks</a>
+<a onclick="showPage('assignments',this)"><i class="fa-solid fa-upload"></i> Assignments</a>
+<a onclick="showPage('feedback',this)"><i class="fa-solid fa-comments"></i> Mentor Feedback</a>
+<a onclick="showPage('projects',this)"><i class="fa-solid fa-folder-open"></i> Projects</a>
+<a onclick="showPage('attendance',this)"><i class="fa-solid fa-calendar-check"></i> Attendance</a>
+<a onclick="showPage('notifications',this)"><i class="fa-solid fa-bell"></i> Notifications</a>
+<a onclick="showPage('roadmap',this)"><i class="fa-solid fa-route"></i> Roadmap</a>
+<a onclick="showPage('timeline',this)"><i class="fa-solid fa-timeline"></i> Progress Timeline</a>
+<a onclick="showPage('goals',this)"><i class="fa-solid fa-bullseye"></i> Goals Tracker</a>
+<a onclick="showPage('support',this)"><i class="fa-solid fa-headset"></i> Support Chat</a>
+<a onclick="showPage('challenge',this)"><i class="fa-solid fa-code"></i> Weekly Challenge</a>
+<a onclick="showPage('forum',this)"><i class="fa-solid fa-comments"></i> Discussion Forum</a>
+<a onclick="showPage('codeEditor',this)"><i class="fa-solid fa-terminal"></i> Code Editor</a>
+<a onclick="showPage('portfolio',this)"><i class="fa-solid fa-address-card"></i> Public Portfolio</a>
+<a onclick="showPage('quiz',this)"><i class="fa-solid fa-circle-question"></i> Daily Quiz</a>
+<a onclick="showPage('leaderboard',this)"><i class="fa-solid fa-ranking-star"></i> Leaderboard</a>
+<a onclick="showPage('certificate',this)"><i class="fa-solid fa-award"></i> Certificate</a>
+<a onclick="requireAdminAccess(this)"><i class="fa-solid fa-user-shield"></i> Admin</a>
+<a class="logout" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+</div>
+
+<div class="main">
+<div class="topbar">
+<div class="menu-btn" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
+<h2>Welcome, <span id="topName" style="color:#38bdf8">Hari</span></h2>
+<p id="topProgress">Progress: 0%</p>
+</div>
+
+<section class="section active" id="dashboard">
+<h1 class="title">Student <span>Dashboard</span></h1>
+<div class="grid">
+<div class="card"><i class="fa-solid fa-book"></i><h2 id="enrolledCount">0</h2><p>Enrolled Courses</p></div>
+<div class="card"><i class="fa-solid fa-check"></i><h2 id="completedCount">0</h2><p>Completed Lessons</p></div>
+<div class="card"><i class="fa-solid fa-trophy"></i><h2 id="progressText">0%</h2><p>Total Progress</p></div>
+<div class="card"><i class="fa-solid fa-star"></i><h2 id="quizScoreDash">0</h2><p>Total Quiz Score</p></div>
+<div class="card"><i class="fa-solid fa-bolt"></i><h2 id="xpDash">0</h2><p>Total XP</p></div>
+<div class="card"><i class="fa-solid fa-layer-group"></i><h2 id="levelDash">1</h2><p>Level</p></div>
+<div class="card"><i class="fa-solid fa-coins"></i><h2 id="coinsDash">0</h2><p>Coins</p></div>
+<div class="card"><i class="fa-solid fa-gift"></i><h2 id="rewardDash">Ready</h2><p>Daily Reward</p></div>
+<div class="card"><i class="fa-solid fa-calendar-check"></i><h2 id="attendanceDash">0</h2><p>Attendance Days</p></div>
+</div><br>
+<div class="card"><h3>Overall Progress</h3><div class="progress-box"><div class="progress" id="mainProgress"></div></div></div>
+</section>
+
+<section class="section" id="profile">
+<h1 class="title">Student <span>Profile</span></h1>
+<div class="grid">
+<div class="card">
+<div class="profile-img"><i class="fa-solid fa-user"></i></div>
+<h2 id="profileNameShow">Hari</h2>
+<p id="profileEmailShow">harinallasivam03@gmail.com</p>
+<p>🆔 Student ID: <b id="profileStudentId">STU1001</b></p>
+<p>Joined: <span id="joinedDate"></span></p><br>
+<p>🏆 Total Quiz Score: <b id="profileQuizScore">0</b></p>
+<p>🔥 Today Score: <b id="profileDailyScore">0</b> / 50</p>
+<p>⚡ XP: <b id="profileXP">0</b></p>
+<p>🪙 Coins: <b id="profileCoins">0</b></p>
+<p>🎁 Last Reward: <b id="profileLastReward">Not claimed</b></p>
+<p>🔖 Bookmarks: <b id="profileBookmarkCount">0</b></p>
+<p>🎮 Level: <b id="profileLevel">1</b></p>
+<p>⭐ Rank: <b id="profileRank">Beginner</b></p>
+<p>🎖️ Badge: <b id="profileBadge">Starter</b></p>
+<p>📅 Attendance Days: <b id="profileAttendance">0</b></p>
+</div>
+<div class="card">
+<h3>Edit Profile</h3>
+<input id="profileName" placeholder="Student Name">
+<input id="profileEmail" placeholder="Email">
+<input id="profilePhone" placeholder="Phone Number">
+<button class="main-btn" onclick="saveProfile()">Save Profile</button>
+</div>
+</div>
+</section>
+
+<section class="section" id="courses">
+<h1 class="title">Search & Enroll <span>Courses</span></h1>
+<input class="search-box" id="courseSearch" onkeyup="renderCourses()" placeholder="Search courses...">
+<div class="grid" id="courseGrid"></div>
+</section>
+
+<section class="section" id="video">
+<h1 class="title">Course <span>Video Page</span></h1>
+<div class="video-layout">
+<div class="video-box">
+<iframe id="courseVideo" src="https://www.youtube.com/embed/qz0aGYrrlhU" allowfullscreen></iframe><br><br>
+<h2 id="videoTitle">HTML Full Course</h2>
+<p style="color:#94a3b8;margin-top:10px">Watch lesson and click complete to update progress.</p>
+<button class="small-btn done-btn" onclick="completeLesson()">Mark Lesson Completed</button>
+</div>
+<div class="lesson-list" id="lessonList"></div>
+</div>
+</section>
+
+<section class="section" id="notes">
+<h1 class="title">Notes <span>Download</span></h1>
+<div class="grid">
+<div class="card note-card"><div><h3>HTML Notes</h3><p>Tags, forms, table, semantic HTML.</p></div><div><button class="small-btn" onclick="downloadNote('HTML Notes','HTML tags, headings, paragraphs, forms, tables, semantic tags')">Download</button><button class="small-btn bookmark-btn" onclick="bookmarkNote('HTML Notes','Tags, forms, table, semantic HTML')">🔖 Bookmark</button></div></div>
+<div class="card note-card"><div><h3>CSS Notes</h3><p>Selectors, flexbox, grid, animation.</p></div><div><button class="small-btn" onclick="downloadNote('CSS Notes','CSS selectors, colors, flexbox, grid, responsive design, animation')">Download</button><button class="small-btn bookmark-btn" onclick="bookmarkNote('CSS Notes','Selectors, flexbox, grid, animation')">🔖 Bookmark</button></div></div>
+<div class="card note-card"><div><h3>JavaScript Notes</h3><p>Variables, functions, DOM, events.</p></div><div><button class="small-btn" onclick="downloadNote('JavaScript Notes','JavaScript variables, functions, arrays, DOM, events, localStorage')">Download</button><button class="small-btn bookmark-btn" onclick="bookmarkNote('JavaScript Notes','Variables, functions, DOM, events')">🔖 Bookmark</button></div></div>
+</div>
+</section>
+
+<section class="section" id="dailyReward">
+<h1 class="title">Daily Login <span>Reward</span></h1>
+<div class="grid">
+<div class="reward-card">
+<i class="fa-solid fa-gift" style="font-size:45px;color:#38bdf8"></i>
+<h2>Claim Today Reward</h2>
+<p style="color:#94a3b8;margin:12px 0">Daily login panna +50 XP and +25 coins reward.</p>
+<h1 class="reward-big" id="dailyRewardStatus">Ready</h1>
+<button class="main-btn" onclick="claimDailyReward()">Claim Reward</button>
+</div>
+<div class="reward-card">
+<i class="fa-solid fa-calendar-check" style="font-size:45px;color:#38bdf8"></i>
+<h2>Reward History</h2>
+<p>Last claimed: <b id="lastRewardDate">Not claimed</b></p>
+<p>Total coins: <b id="rewardCoinsView">0</b></p>
+<p>Total XP: <b id="rewardXPView">0</b></p>
+</div>
+</div>
+</section>
+
+<section class="section" id="bookmarks">
+<h1 class="title">Course Notes <span>Bookmarks</span></h1>
+<div class="card">
+<h3>Important Saved Notes</h3>
+<p style="color:#94a3b8;margin-bottom:15px">Notes page-la bookmark panna notes inga save aagum.</p>
+<div id="bookmarkList"></div>
+</div>
+</section>
+
+<section class="section" id="assignments">
+<h1 class="title">Assignment <span>Upload</span></h1>
+<div class="grid">
+<div class="card"><h3>Upload Assignment</h3><input id="assignTitle" placeholder="Assignment Title"><input id="assignFile" type="file"><button class="main-btn" onclick="uploadAssignment()">Upload Assignment</button></div>
+<div class="card"><h3>Uploaded Assignments</h3><div id="assignmentList"></div></div>
+</div>
+</section>
+
+
+<section class="section" id="feedback">
+<h1 class="title">Mentor <span>Feedback</span></h1>
+<div class="card">
+<h3>Your Assignment Feedback</h3>
+<p style="color:#94a3b8;margin-bottom:15px">Admin review pannina feedback inga show aagum.</p>
+<div id="studentFeedbackBox"></div>
+</div>
+</section>
+
+
+<section class="section" id="projects">
+<h1 class="title">Project <span>Submission</span></h1>
+<div class="grid">
+<div class="card">
+<h3>Submit Your Project</h3>
+<input id="projectTitle" placeholder="Project Title">
+<textarea id="projectDesc" placeholder="Project Description"></textarea>
+<input id="projectLink" placeholder="Project Live Link / GitHub Link">
+<input id="projectFile" type="file">
+<button class="main-btn" onclick="submitProject()">Submit Project</button>
+</div>
+<div class="card">
+<h3>My Submitted Projects</h3>
+<div id="myProjectList"></div>
+</div>
+</div>
+<br>
+<div class="card">
+<h3>Approved Project Gallery</h3>
+<p style="color:#94a3b8;margin-bottom:15px">Admin approve panna projects mattum inga show aagum.</p>
+<div class="grid" id="projectGallery"></div>
+</div>
+</section>
+
+<section class="section" id="attendance">
+<h1 class="title">Student <span>Attendance</span></h1>
+
+<div class="grid">
+<div class="card">
+<i class="fa-solid fa-calendar-check"></i>
+<h2 id="attendanceToday">Not Marked</h2>
+<p>Today Attendance</p>
+<button class="main-btn" onclick="markAttendance()">Mark Attendance</button>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-fire"></i>
+<h2 id="attendanceCount">0</h2>
+<p>Total Attendance Days</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-user-check"></i>
+<h2 id="attendancePercent">0%</h2>
+<p>Monthly Attendance</p>
+</div>
+</div>
+
+<br>
+<div class="card">
+<h3>Attendance History</h3>
+<div id="attendanceList"></div>
+</div>
+</section>
+
+<section class="section" id="notifications">
+<h1 class="title">Notification <span>Panel</span></h1>
+<div class="grid">
+<div class="card"><h3>🔔 Daily Quiz Reminder</h3><p>Complete your daily quiz and earn 50 score.</p></div>
+<div class="card"><h3>📚 New Course Added</h3><p>Backend Basics course is now available.</p></div>
+<div class="card"><h3>🏆 Leaderboard Update</h3><p>Improve your score to reach top rank.</p></div>
+</div><br>
+<div class="grid" id="customNotifications"></div>
+</section>
+
+<section class="section" id="roadmap">
+<h1 class="title">Coding <span>Roadmap</span></h1>
+<div class="grid">
+<div class="card roadmap-step"><h2>1</h2><h3>HTML Basics</h3><p>Tags, forms, table, semantic HTML structure.</p></div>
+<div class="card roadmap-step"><h2>2</h2><h3>CSS Design</h3><p>Flexbox, grid, animation and responsive layout.</p></div>
+<div class="card roadmap-step"><h2>3</h2><h3>JavaScript</h3><p>DOM, events, functions, quiz app and localStorage.</p></div>
+<div class="card roadmap-step"><h2>4</h2><h3>Real Projects</h3><p>Portfolio, hospital website, ecommerce and dashboard.</p></div>
+<div class="card roadmap-step"><h2>5</h2><h3>Backend Basics</h3><p>Login system, database concept and admin panel.</p></div>
+<div class="card roadmap-step"><h2>6</h2><h3>Deployment</h3><p>GitHub, Vercel, Netlify hosting and live website launch.</p></div>
+</div>
+
+</section>
+
+<section class="section" id="timeline">
+<h1 class="title">Course Progress <span>Timeline</span></h1>
+<div class="grid">
+<div class="card">
+<h3>Lesson by Lesson Journey</h3>
+<p style="color:#94a3b8">Admin add pannina course timeline steps inga show aagum. Student complete pannina XP + coins earn aagum.</p>
+<div class="progress-box"><div class="progress" id="timelineProgressBar"></div></div>
+<p style="margin-top:10px;color:#cbd5e1">Progress: <b id="timelineProgressText">0%</b></p>
+<div class="timeline-wrap" id="courseTimelineBox"></div>
+</div>
+<div class="card">
+<h3>Timeline Rules</h3>
+<p>✅ Step add panna Admin mattum mudiyum</p>
+<p>🎓 Student complete panna mudiyum</p>
+<p>⚡ One step complete = +50 XP</p>
+<p>🪙 One step complete = +10 Coins</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="goals">
+<h1 class="title">Student <span>Goals Tracker</span></h1>
+<div class="grid">
+<div class="card">
+<h3>Goal Stats</h3>
+<p>🎯 Total Goals: <b id="totalGoalsText">0</b></p>
+<p>✅ Completed: <b id="completedGoalsText">0</b></p>
+<p>📊 Success Rate: <b id="goalSuccessText">0%</b></p>
+<div class="progress-box"><div class="progress" id="goalProgressBar"></div></div>
+<br>
+<p style="color:#94a3b8">Goals admin add pannuvaanga. Student complete mark panna mudiyum.</p>
+</div>
+<div class="card">
+<h3>Rewards</h3>
+<p>✅ Daily goal complete = +50 XP + 10 Coins</p>
+<p>🏆 Weekly goal complete = +150 XP + 30 Coins</p>
+</div>
+</div>
+<br>
+<div class="card">
+<h3>My Admin Assigned Goals</h3>
+<div id="goalsList"></div>
+</div>
+</section>
+
+<section class="section" id="support">
+<h1 class="title">Support <span>Chat Box</span></h1>
+<div class="card" style="max-width:760px">
+<div id="chatBox" class="chat-box"></div>
+<div style="display:flex;gap:10px;align-items:center">
+<input id="chatInput" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendMessage()">
+<button class="small-btn" onclick="sendMessage()">Send</button>
+</div>
+</div>
+</section>
+
+
+<section class="section" id="challenge">
+<h1 class="title">Weekly <span>Coding Challenge</span></h1>
+<div class="grid">
+<div class="card">
+<h3 id="challengeTitle">Loading Challenge...</h3>
+<p id="challengeDesc" style="color:#94a3b8"></p>
+<p><b>Reward:</b> <span id="challengeReward">100 XP + 50 Coins</span></p>
+<p><b>Deadline:</b> <span id="challengeDeadline">This week</span></p>
+<br>
+<input id="challengeSolutionTitle" placeholder="Solution Title">
+<input id="challengeSolutionLink" placeholder="GitHub / Live Project Link">
+<textarea id="challengeSolutionNote" placeholder="Explain your solution..."></textarea>
+<button class="main-btn" onclick="submitWeeklyChallenge()">Submit Weekly Challenge</button>
+</div>
+<div class="card">
+<h3>My Challenge Badges</h3>
+<div id="challengeBadges"></div>
+</div>
+</div>
+<br>
+<div class="grid">
+<div class="card">
+<h3>My Submissions</h3>
+<div id="myChallengeSubmissions"></div>
+</div>
+<div class="card">
+<h3>Special Challenge Leaderboard</h3>
+<div id="challengeLeaderboard"></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="forum">
+<h1 class="title">Discussion <span>Forum</span></h1>
+<div class="grid">
+<div class="card">
+<h3>Ask Your Doubt</h3>
+<input id="forumTitle" placeholder="Doubt Title">
+<textarea id="forumQuestion" placeholder="Explain your doubt..."></textarea>
+<button class="main-btn" onclick="addForumPost()">Post Doubt</button>
+</div>
+<div class="card">
+<h3>Forum Rules</h3>
+<p>✅ Ask coding doubts clearly</p>
+<p>✅ Help other students with replies</p>
+<p>✅ Like useful questions and answers</p>
+</div>
+</div>
+<br>
+<div id="forumList"></div>
+</section>
+
+<section class="section" id="quiz">
+<h1 class="title">Daily <span>Quiz Task</span></h1>
+<div class="card" style="max-width:900px">
+<h2>Daily Task: 5 Questions</h2>
+<p style="color:#94a3b8">Each correct answer = 10 score + 100 XP | Total daily score = 50</p><br>
+<div id="dailyStatus"></div><br>
+<div id="quizBox"><h2 id="quizQuestion"></h2><br><div id="quizOptions"></div></div><br>
+<h2>Today Score: <span id="todayScore">0</span> / 50</h2>
+<h2>Total Saved Score: <span id="quizScore">0</span></h2>
+</div>
+</section>
+
+<section class="section" id="codeEditor">
+<h1 class="title">Live <span>Code Editor</span></h1>
+
+<div class="editor-layout">
+<div class="editor-panel">
+<h3>HTML Code</h3>
+<textarea id="htmlCode" placeholder="Write HTML here..."></textarea>
+<h3>CSS Code</h3>
+<textarea id="cssCode" placeholder="Write CSS here..."></textarea>
+<h3>JavaScript Code</h3>
+<textarea id="jsCode" placeholder="Write JavaScript here..."></textarea>
+<button class="main-btn" onclick="runCodeEditor()">Run Code</button>
+<button class="small-btn" onclick="saveCodeEditor()">Save Code</button>
+<button class="small-btn delete-btn" onclick="clearCodeEditor()">Clear</button>
+</div>
+
+<div class="editor-panel">
+<h3>Live Output</h3>
+<iframe id="codePreview" class="preview-frame"></iframe>
+</div>
+</div>
+</section>
+
+<section class="section" id="portfolio">
+<h1 class="title">Student Public <span>Portfolio</span></h1>
+
+<div id="portfolioBox"></div>
+</section>
+
+<section class="section" id="leaderboard">
+<h1 class="title">Global <span>Leaderboard</span></h1>
+<div class="grid" id="leaderboardList"></div>
+</section>
+
+<section class="section" id="certificate">
+<h1 class="title">Download <span>Certificate</span></h1>
+<div class="certificate">
+<p>This Certificate is Proudly Presented To</p>
+<h1 id="certName">Hari</h1>
+<p>For successfully completing</p>
+<h2>BuildWithHari Academy Coding Course</h2>
+<p id="certProgress">Current Progress: 0%</p>
+<p><b>Total Quiz Score:</b> <span id="certQuiz">0</span></p>
+<p><b>XP:</b> <span id="certXP">0</span></p>
+<p><b>Level:</b> <span id="certLevel">1</span></p>
+<p><b>Rank:</b> <span id="certRank">Beginner</span></p>
+<p><b>Date:</b> <span id="certDate"></span></p><br>
+<h3>BuildWithHari Academy</h3>
+</div>
+<div class="cert-actions"><button class="main-btn" onclick="downloadCertificate()">Download / Print Certificate</button><button class="main-btn" onclick="resetProgress()">Reset All Data</button></div>
+</section>
+
+<section class="section" id="studentDetails">
+<h1 class="title">Student <span>Details View</span></h1>
+<div id="studentDetailsBox">
+<div class="card">
+<h3>Select a student from Admin Panel</h3>
+<p style="color:#94a3b8">Admin panel-la Registered Students list-la irukka View Details button click pannunga.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="admin">
+<h1 class="title">Admin <span>Panel</span></h1>
+
+<div id="adminLocked" class="admin-lock">
+<i class="fa-solid fa-lock"></i>
+<h2>Admin Password Required</h2>
+<p style="color:#94a3b8;margin-top:10px">Admin panel open panna password enter pannunga.</p>
+<div class="admin-pass-box">
+<input id="adminPasswordInput" type="password" placeholder="Enter admin password">
+<button class="small-btn" onclick="unlockAdmin()">Unlock</button>
+</div>
+<p style="color:#94a3b8;margin-top:15px">Demo Admin Password: <b>admin123</b></p>
+</div>
+
+<div id="adminContent" style="display:none">
+
+<div class="admin-analytics" id="adminAnalytics">
+<h2 style="margin-bottom:18px">Real Admin <span style="color:#38bdf8">Dashboard Analytics</span></h2>
+<div class="grid">
+<div class="analytics-card"><i class="fa-solid fa-users"></i><h2 id="totalStudentsAdmin">0</h2><p>Total Students</p></div>
+<div class="analytics-card"><i class="fa-solid fa-book"></i><h2 id="totalCoursesAdmin">0</h2><p>Total Courses</p></div>
+<div class="analytics-card"><i class="fa-solid fa-upload"></i><h2 id="totalAssignmentsAdmin">0</h2><p>Total Assignments</p></div>
+<div class="analytics-card"><i class="fa-solid fa-folder-open"></i><h2 id="totalProjectsAdmin">0</h2><p>Total Projects</p></div>
+<div class="analytics-card"><i class="fa-solid fa-indian-rupee-sign"></i><h2 id="totalRevenueAdmin">₹0</h2><p>Total Revenue</p></div>
+<div class="analytics-card"><i class="fa-solid fa-chart-line"></i><h2 id="avgProgressAdmin">0%</h2><p>Average Progress</p></div>
+</div>
+<br>
+<div class="grid">
+<div class="analytics-chart">
+<h3>Weekly Progress Chart</h3>
+<p style="color:#94a3b8">Last 7 days attendance/activity count.</p>
+<div class="bar-chart" id="weeklyProgressChart"></div>
+</div>
+<div class="analytics-chart">
+<h3>Revenue Overview</h3>
+<p style="color:#94a3b8">Demo revenue based on student plans.</p>
+<div id="revenueOverview"></div>
+</div>
+</div>
+<br>
+</div>
+<div class="grid">
+<div class="card"><h3>Add New Course</h3><input id="adminTitle" placeholder="Course Title"><textarea id="adminDesc" placeholder="Course Description"></textarea><input id="adminIcon" placeholder="FontAwesome Icon class eg: fa-brands fa-python"><input id="adminVideo" placeholder="YouTube Embed Link"><button class="main-btn" onclick="addCourse()">Add Course</button></div>
+<div class="card"><h3>Course List</h3><div id="adminCourseList"></div></div>
+<div class="card"><h3>Add Notification</h3><input id="notifyTitle" placeholder="Notification Title"><textarea id="notifyMsg" placeholder="Notification Message"></textarea><button class="main-btn" onclick="addNotification()">Add Notification</button></div>
+<div class="card"><h3>Registered Students</h3><div id="registeredStudentList"></div></div>
+<div class="card"><h3>Project Approval</h3><div id="adminProjectList"></div></div>
+<div class="card"><h3>Mentor Assignment Feedback</h3><p style="color:#94a3b8;margin-bottom:12px">Student assignments review panni feedback send pannunga.</p><div id="adminFeedbackList"></div></div>
+<div class="card">
+<h3>Admin Add Timeline Step</h3>
+<input id="adminTimelineTitle" placeholder="Step title eg: HTML Basics">
+<textarea id="adminTimelineDesc" placeholder="Step description"></textarea>
+<button class="main-btn" onclick="adminAddTimelineStep()">Add Timeline Step</button>
+<br><br>
+<div id="adminTimelineList"></div>
+</div>
+
+<div class="card">
+<h3>Admin Add Student Goal</h3>
+<input id="adminGoalTitle" placeholder="Goal title eg: Complete HTML course">
+<select id="adminGoalType" style="width:100%;padding:15px;background:#1e293b;color:white;border:none;border-radius:14px;margin:10px 0">
+<option value="Daily">Daily Goal</option>
+<option value="Weekly">Weekly Goal</option>
+</select>
+<button class="main-btn" onclick="adminAddGoal()">Add Goal</button>
+<br><br>
+<div id="adminGoalList"></div>
+</div>
+
+<div class="card">
+<h3>Admin Add Weekly Challenge</h3>
+<input id="adminChallengeTitle" placeholder="Challenge title">
+<textarea id="adminChallengeDesc" placeholder="Challenge description"></textarea>
+<input id="adminChallengeXP" type="number" placeholder="Reward XP eg: 100">
+<input id="adminChallengeCoins" type="number" placeholder="Reward Coins eg: 50">
+<input id="adminChallengeBadge" placeholder="Badge name eg: Navbar Ninja">
+<button class="main-btn" onclick="adminAddChallenge()">Add Weekly Challenge</button>
+<br><br>
+<div id="adminChallengeList"></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+
+<script>
+let defaultCourses=[
+{title:"HTML Mastery",desc:"Website structure, tags, forms.",icon:"fa-brands fa-html5",video:"https://www.youtube.com/embed/qz0aGYrrlhU"},
+{title:"CSS Premium Design",desc:"Layouts, animations, responsive UI.",icon:"fa-brands fa-css3-alt",video:"https://www.youtube.com/embed/1PnVor36_40"},
+{title:"JavaScript Basics",desc:"DOM, events, functions.",icon:"fa-brands fa-js",video:"https://www.youtube.com/embed/W6NZfCO5SIk"},
+{title:"Backend Basics",desc:"Login, database, admin panel.",icon:"fa-solid fa-database",video:"https://www.youtube.com/embed/Oe421EPjeBE"}
+];
+
+let dailyQuestions=[
+{q:"HTML full form?",options:["High Text Machine Language","Hyper Text Markup Language","Hyper Tool Markup Language"],answer:"Hyper Text Markup Language"},
+{q:"CSS used for?",options:["Website Design","Database","Server"],answer:"Website Design"},
+{q:"JavaScript is used for?",options:["Only image editing","Website interactivity","Only typing"],answer:"Website interactivity"},
+{q:"Which tag is used for heading?",options:["<h1>","<p>","<img>"],answer:"<h1>"},
+{q:"Which CSS property changes text color?",options:["background","color","font-size"],answer:"color"}
+];
+
+let globalStudents=[{name:"Arun",score:420,xp:4200,level:42},{name:"Kavin",score:350,xp:3500,level:35},{name:"Priya",score:270,xp:2700,level:27},{name:"Sanjay",score:180,xp:1800,level:18}];
+
+let defaultWeeklyChallenges=[
+{title:"Build a Responsive Navbar",desc:"Create a mobile responsive navbar using HTML, CSS and JavaScript.",rewardXP:100,rewardCoins:50,badge:"Navbar Ninja"},
+{title:"Create a Quiz App",desc:"Build a quiz app with score saving using localStorage.",rewardXP:150,rewardCoins:75,badge:"Quiz Champion"},
+{title:"Build a Portfolio Hero Section",desc:"Create a premium hero section with animation and call-to-action button.",rewardXP:120,rewardCoins:60,badge:"UI Builder"},
+{title:"Make a To-Do App",desc:"Create add/delete/complete task features with localStorage.",rewardXP:130,rewardCoins:65,badge:"Task Master"}
+];
+let weeklyChallenges=JSON.parse(localStorage.getItem("weeklyChallenges")) || defaultWeeklyChallenges;
+let adminTimelineSteps=JSON.parse(localStorage.getItem("adminTimelineSteps")) || [
+{title:"HTML Basics",desc:"Tags, headings, paragraph, links, images."},
+{title:"CSS Layout",desc:"Box model, flexbox, grid and responsive design."},
+{title:"JavaScript DOM",desc:"Events, functions and dynamic UI."},
+{title:"Mini Project",desc:"Create and submit one frontend project."}
+];
+let adminGoals=JSON.parse(localStorage.getItem("adminGoals")) || [
+{title:"Complete 1 lesson today",type:"Daily"},
+{title:"Submit one project this week",type:"Weekly"}
+];
+let challengeSubmissions=JSON.parse(localStorage.getItem("challengeSubmissions")) || [];
+let forumPosts=JSON.parse(localStorage.getItem("forumPosts")) || [];
+
+let students=JSON.parse(localStorage.getItem("students")) || [
+{id:"STU1001",name:"Hari",email:"harinallasivam03@gmail.com",phone:"8122888622",username:"hari",password:"1234",joined:new Date().toLocaleDateString(),score:0,todayScore:0,currentQuiz:0,lastQuizDate:"",xp:0,level:1,enrolledCourses:[],completedLessons:[],assignments:[],projects:[],attendance:[],notifications:[],chatMessages:[{sender:"bot",msg:"Hi Hari 👋 How can I help you today?"}]}
+];
+students=students.map((s,i)=>ensureStudentFields(s,i));
+localStorage.setItem("students",JSON.stringify(students));
+let currentStudent=JSON.parse(localStorage.getItem("currentStudent")) || null;
+let adminUnlocked=localStorage.getItem("adminUnlocked")==="yes";
+let courses=JSON.parse(localStorage.getItem("courses")) || defaultCourses;
+let enrolledCourses=[];
+let completedLessons=[];
+let assignments=[];
+let projects=[];
+let attendance=[];
+let notifications=[];
+let chatMessages=[{sender:"bot",msg:"Hi Hari 👋 How can I help you today?"}];
+let profile=currentStudent || {id:"STU1001",name:"Hari",email:"harinallasivam03@gmail.com",phone:"8122888622",username:"hari",password:"1234",joined:new Date().toLocaleDateString()};
+let quizScore=0;
+let todayScore=0;
+let currentQuiz=0;
+let lastQuizDate="";
+let xp=0;
+let level=1;
+if(currentStudent){loadCurrentStudentData();}
+let currentLesson=0;
+let todayDate=new Date().toLocaleDateString();
+document.getElementById("certDate").innerText=new Date().toLocaleDateString();
+
+function openApp(){
+  document.getElementById("loginPage").style.display="none";
+  document.getElementById("app").style.display="block";
+}
+
+function showLoginScreen(){
+  document.getElementById("app").style.display="none";
+  document.getElementById("loginPage").style.display="flex";
+}
+
+function generateStudentId(){
+let max=1000;
+students.forEach(s=>{
+let n=parseInt(String(s.id||"").replace("STU",""));
+if(!isNaN(n) && n>max) max=n;
+});
+return "STU"+(max+1);
+}
+
+function ensureStudentFields(s,i){
+if(!s.id) s.id="STU"+(1001+i);
+if(!s.username) s.username=s.id.toLowerCase();
+if(!s.score) s.score=0;
+if(!s.todayScore) s.todayScore=0;
+if(!s.currentQuiz) s.currentQuiz=0;
+if(!s.lastQuizDate) s.lastQuizDate="";
+if(!s.xp) s.xp=0;
+if(!s.level) s.level=1;
+if(!s.enrolledCourses) s.enrolledCourses=[];
+if(!s.completedLessons) s.completedLessons=[];
+if(!s.assignments) s.assignments=[];
+if(!s.projects) s.projects=[];
+if(!s.attendance) s.attendance=[];
+if(!s.notifications) s.notifications=[];
+if(!s.chatMessages) s.chatMessages=[{sender:"bot",msg:"Hi "+(s.name||"Student")+" 👋 How can I help you today?"}];
+if(!s.challengeBadges) s.challengeBadges=[];
+if(!s.codeHtml) s.codeHtml=`<h1>Hello BuildWithHari</h1>\n<p>My first live code output.</p>`;
+if(!s.codeCss) s.codeCss=`body{font-family:Arial;background:#0f172a;color:white;text-align:center;padding:40px}\nh1{color:#38bdf8}`;
+if(!s.codeJs) s.codeJs=`console.log("Welcome to BuildWithHari Academy")`;
+if(!s.coins) s.coins=0;
+if(!s.notesBookmarks) s.notesBookmarks=[];
+if(!s.lastRewardDate) s.lastRewardDate="";
+if(!s.timelineCompleted) s.timelineCompleted=[];
+if(!s.goalCompleted) s.goalCompleted=[];
+return s;
+}
+
+function loadCurrentStudentData(){
+currentStudent=ensureStudentFields(currentStudent,0);
+profile=currentStudent;
+quizScore=Number(currentStudent.score)||0;
+todayScore=Number(currentStudent.todayScore)||0;
+currentQuiz=Number(currentStudent.currentQuiz)||0;
+lastQuizDate=currentStudent.lastQuizDate||"";
+xp=Number(currentStudent.xp)||0;
+level=Number(currentStudent.level)||1;
+enrolledCourses=currentStudent.enrolledCourses||[];
+completedLessons=currentStudent.completedLessons||[];
+assignments=currentStudent.assignments||[];
+projects=currentStudent.projects||[];
+attendance=currentStudent.attendance||[];
+notifications=currentStudent.notifications||[];
+chatMessages=currentStudent.chatMessages||[{sender:"bot",msg:"Hi "+profile.name+" 👋 How can I help you today?"}];
+notesBookmarks=currentStudent.notesBookmarks||[];
+lastRewardDate=currentStudent.lastRewardDate||"";
+timelineCompleted=currentStudent.timelineCompleted||[];
+goalCompleted=currentStudent.goalCompleted||[];
+if(document.getElementById("htmlCode")){document.getElementById("htmlCode").value=currentStudent.codeHtml||"";}
+if(document.getElementById("cssCode")){document.getElementById("cssCode").value=currentStudent.codeCss||"";}
+if(document.getElementById("jsCode")){document.getElementById("jsCode").value=currentStudent.codeJs||"";}
+}
+
+function saveCurrentStudentData(){
+if(!currentStudent) return;
+currentStudent={...currentStudent,...profile};
+currentStudent.score=quizScore;
+currentStudent.todayScore=todayScore;
+currentStudent.currentQuiz=currentQuiz;
+currentStudent.lastQuizDate=lastQuizDate;
+currentStudent.xp=xp;
+currentStudent.level=level;
+currentStudent.enrolledCourses=enrolledCourses;
+currentStudent.completedLessons=completedLessons;
+currentStudent.assignments=assignments;
+currentStudent.projects=projects;
+currentStudent.attendance=attendance;
+currentStudent.notifications=notifications;
+currentStudent.chatMessages=chatMessages;
+currentStudent.notesBookmarks=notesBookmarks;
+currentStudent.lastRewardDate=lastRewardDate;
+currentStudent.timelineCompleted=timelineCompleted;
+currentStudent.goalCompleted=goalCompleted;
+currentStudent.challengeBadges=currentStudent.challengeBadges||[];
+currentStudent.codeHtml=document.getElementById("htmlCode")?document.getElementById("htmlCode").value:(currentStudent.codeHtml||"");
+currentStudent.codeCss=document.getElementById("cssCode")?document.getElementById("cssCode").value:(currentStudent.codeCss||"");
+currentStudent.codeJs=document.getElementById("jsCode")?document.getElementById("jsCode").value:(currentStudent.codeJs||"");
+currentStudent.coins=currentStudent.coins||0;
+students=students.map(s=>s.id===currentStudent.id?currentStudent:s);
+localStorage.setItem("students",JSON.stringify(students));
+localStorage.setItem("currentStudent",JSON.stringify(currentStudent));
+}
+
+function showAuth(type){
+let isLogin=type==="login";
+document.getElementById("loginForm").classList.toggle("active",isLogin);
+document.getElementById("registerForm").classList.toggle("active",!isLogin);
+document.getElementById("loginTab").classList.toggle("active",isLogin);
+document.getElementById("registerTab").classList.toggle("active",!isLogin);
+document.getElementById("authSubTitle").innerText=isLogin?"Login to continue learning coding":"Create your student account";
+}
+
+function registerStudent(){
+let name=document.getElementById("regName").value.trim();
+let email=document.getElementById("regEmail").value.trim();
+let phone=document.getElementById("regPhone").value.trim();
+let username=document.getElementById("regUsername").value.trim();
+let password=document.getElementById("regPassword").value.trim();
+if(name===""||email===""||password===""){alert("Name, email and password required");return}
+let exists=students.some(s=>s.email.toLowerCase()===email.toLowerCase() || (username!=="" && s.username.toLowerCase()===username.toLowerCase()));
+if(exists){alert("Email or username already registered");return}
+let id=generateStudentId();
+let student=ensureStudentFields({id,name,email,phone,username:username||id.toLowerCase(),password,joined:new Date().toLocaleDateString()},students.length);
+students.push(student);
+localStorage.setItem("students",JSON.stringify(students));
+alert("Account created successfully! Your Student ID: "+id+". Login with this ID.");
+document.getElementById("regName").value="";
+document.getElementById("regEmail").value="";
+document.getElementById("regPhone").value="";
+document.getElementById("regUsername").value="";
+document.getElementById("regPassword").value="";
+showAuth("login");
+document.getElementById("username").value=id;
+}
+
+function login(){
+let u=document.getElementById("username").value.trim().toLowerCase();
+let p=document.getElementById("password").value.trim();
+let student=students.find(s=>(String(s.id||"").toLowerCase()===u || String(s.email||"").toLowerCase()===u || String(s.username||"").toLowerCase()===u) && s.password===p);
+if(student){
+currentStudent=ensureStudentFields(student,0);
+loadCurrentStudentData();
+localStorage.setItem("currentStudent",JSON.stringify(currentStudent));
+openApp();
+updateUI();
+}else alert("Wrong Student ID / Email / Password");
+}
+
+function logout(){
+localStorage.removeItem("currentStudent");
+currentStudent=null;
+adminUnlocked=false;
+localStorage.removeItem("adminUnlocked");
+showLoginScreen();
+document.getElementById("username").value="";
+document.getElementById("password").value="";
+}
+function showPage(page,link){document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));document.getElementById(page).classList.add("active");document.querySelectorAll(".sidebar a").forEach(a=>a.classList.remove("active"));link.classList.add("active");document.getElementById("sidebar").classList.remove("show");updateUI()}
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("show")}
+function saveProfile(){
+profile.name=document.getElementById("profileName").value||profile.name;
+profile.email=document.getElementById("profileEmail").value||profile.email;
+profile.phone=document.getElementById("profilePhone").value||profile.phone;
+if(currentStudent){
+currentStudent={...currentStudent,name:profile.name,email:profile.email,phone:profile.phone};
+students=students.map(s=>s.id===currentStudent.id?currentStudent:s);
+localStorage.setItem("students",JSON.stringify(students));
+localStorage.setItem("currentStudent",JSON.stringify(currentStudent));
+}
+localStorage.setItem("profile",JSON.stringify(profile));
+alert("Profile Saved Successfully");
+updateUI();
+}
+
+function requireAdminAccess(link){
+showPage('admin',link);
+if(adminUnlocked){showAdminContent();}
+else{showAdminLock();}
+}
+function showAdminLock(){
+let locked=document.getElementById("adminLocked");
+let content=document.getElementById("adminContent");
+if(locked) locked.style.display="block";
+if(content) content.style.display="none";
+}
+function showAdminContent(){
+let locked=document.getElementById("adminLocked");
+let content=document.getElementById("adminContent");
+if(locked) locked.style.display="none";
+if(content) content.style.display="block";
+renderRegisteredStudents();
+renderAdminProjects();
+renderAdminAnalytics();
+}
+function unlockAdmin(){
+let pass=document.getElementById("adminPasswordInput").value;
+if(pass==="admin123"){
+adminUnlocked=true;
+localStorage.setItem("adminUnlocked","yes");
+showAdminContent();
+alert("Admin unlocked successfully");
+}else{alert("Wrong admin password");}
+}
+function renderRegisteredStudents(){
+let box=document.getElementById("registeredStudentList");
+if(!box)return;
+box.innerHTML="";
+students.forEach((s,i)=>{
+box.innerHTML+=`<div style="background:#1e293b;padding:14px;border-radius:14px;margin-bottom:12px"><h3>${s.name}</h3><p>Student ID: <b>${s.id}</b></p><p>Email: ${s.email}</p><p>Username: ${s.username}</p><p>Phone: ${s.phone||'-'}</p><p>Score: <b>${s.score||0}</b></p><p>XP: <b>${s.xp||0}</b></p><p>Level: <b>${s.level||1}</b></p><p>Attendance: <b>${(s.attendance||[]).length}</b> days</p><p>Joined: ${s.joined}</p><button class="small-btn" onclick="viewStudentDetails('${s.id}')">View Details</button> <button class="small-btn delete-btn" onclick="deleteStudent(${i})">Delete</button></div>`;
+});
+}
+
+function viewStudentDetails(id){
+let student=students.find(s=>s.id===id);
+if(!student){alert("Student not found");return;}
+
+document.querySelectorAll(".section").forEach(sec=>sec.classList.remove("active"));
+document.getElementById("studentDetails").classList.add("active");
+document.querySelectorAll(".sidebar a").forEach(a=>a.classList.remove("active"));
+document.getElementById("sidebar").classList.remove("show");
+
+let completed=(student.completedLessons||[]).length;
+let total=courses.length || 1;
+let progress=Math.round((completed/total)*100);
+let rb=getRankBadgeForStudent(student.score||0);
+let assignmentList=(student.assignments||[]).length===0
+? "<p style='color:#94a3b8'>No assignments uploaded.</p>"
+: (student.assignments||[]).map((a,i)=>`<div class="details-list"><h3>Assignment ${i+1}: ${a.title}</h3><p>File: ${a.file}</p><p>Date: ${a.date}</p><p>Status: ✅ ${a.status}</p><p>Review: <b>${a.reviewStatus||"Pending Review"}</b></p>${a.feedback?`<div class="feedback-message"><b>Mentor Feedback:</b><br>${a.feedback}</div>`:""}</div>`).join("");
+let projectList=(student.projects||[]).length===0
+? "<p style='color:#94a3b8'>No projects submitted.</p>"
+: (student.projects||[]).map((p,i)=>`<div class="details-list"><h3>Project ${i+1}: ${p.title}</h3><p>${p.desc||'-'}</p><p>Open: ${getProjectOpenButtons(p)}</p><p>File: ${p.file||'-'}</p><p>Status: <b>${p.status}</b></p><p>Date: ${p.date}</p></div>`).join("");
+let attendanceList=(student.attendance||[]).length===0
+? "<p style='color:#94a3b8'>No attendance marked.</p>"
+: (student.attendance||[]).slice().reverse().map((d,i)=>`<div class="details-list"><h3>Day ${(student.attendance||[]).length-i}</h3><p>Date: ${d}</p><p>Status: ✅ Present</p></div>`).join("");
+let enrolledList=(student.enrolledCourses||[]).length===0
+? "<p style='color:#94a3b8'>No courses enrolled.</p>"
+: (student.enrolledCourses||[]).map(c=>`<span class="details-pill">${c}</span>`).join("");
+
+let box=document.getElementById("studentDetailsBox");
+box.innerHTML=`
+<div class="details-header">
+<h2>${student.name}</h2>
+<p style="color:#cbd5e1">🆔 Student ID: <b>${student.id}</b></p>
+<p style="color:#cbd5e1">📧 Email: ${student.email}</p>
+<p style="color:#cbd5e1">📱 Phone: ${student.phone||'-'}</p>
+<p style="color:#cbd5e1">📅 Joined: ${student.joined}</p>
+</div>
+
+<div class="grid">
+<div class="card"><i class="fa-solid fa-star"></i><h2>${student.score||0}</h2><p>Quiz Score</p></div>
+<div class="card"><i class="fa-solid fa-bolt"></i><h2>${student.xp||0}</h2><p>Total XP</p></div>
+<div class="card"><i class="fa-solid fa-layer-group"></i><h2>${student.level||1}</h2><p>Level</p></div>
+<div class="card"><i class="fa-solid fa-coins"></i><h2>${student.coins||0}</h2><p>Coins</p></div>
+<div class="card"><i class="fa-solid fa-fire"></i><h2>${student.streak||0}</h2><p>Streak</p></div>
+<div class="card"><i class="fa-solid fa-calendar-check"></i><h2>${(student.attendance||[]).length}</h2><p>Attendance Days</p></div>
+<div class="card"><i class="fa-solid fa-trophy"></i><h2>${rb.rank}</h2><p>Rank</p></div>
+<div class="card"><i class="fa-solid fa-award"></i><h2>${rb.badge}</h2><p>Badge</p></div>
+</div>
+
+<br>
+<div class="card">
+<h3>Course Progress</h3>
+<div class="progress-box"><div class="progress" style="width:${progress}%"></div></div>
+<p>${progress}% Completed (${completed}/${courses.length} lessons)</p>
+<br>
+<h3>Enrolled Courses</h3>
+${enrolledList}
+</div>
+
+<br>
+<div class="grid">
+<div class="card"><h3>Assignments</h3>${assignmentList}</div>
+<div class="card"><h3>Projects</h3>${projectList}</div>
+<div class="card"><h3>Attendance History</h3>${attendanceList}</div>
+</div>
+
+<br>
+<button class="small-btn" onclick="showAdminContent();document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById('admin').classList.add('active');">Back to Admin</button>
+`;
+}
+
+function getRankBadgeForStudent(score){
+let rank="Beginner",badge="Starter";
+if(score>=100){rank="Intermediate";badge="Rising Coder"}
+if(score>=300){rank="Advanced";badge="Code Master"}
+if(score>=500){rank="Expert";badge="BuildWithHari Pro"}
+if(score>=1000){rank="Legend";badge="Coding King 👑"}
+return {rank,badge};
+}
+
+function deleteStudent(index){
+if(students[index].id==="STU1001"){alert("Demo account delete panna mudiyathu");return}
+if(confirm("Delete this student?")){
+students.splice(index,1);
+localStorage.setItem("students",JSON.stringify(students));
+renderRegisteredStudents();
+renderAdminProjects();
+renderAdminAnalytics();
+}
+}
+
+function renderCourses(){let search=(document.getElementById("courseSearch")?.value||"").toLowerCase();let grid=document.getElementById("courseGrid");grid.innerHTML="";courses.filter(c=>c.title.toLowerCase().includes(search)).forEach(c=>{let enrolled=enrolledCourses.includes(c.title);grid.innerHTML+=`<div class="card"><i class="${c.icon}"></i><h3>${c.title}</h3><p>${c.desc}</p><button class="small-btn" style="${enrolled?'background:#22c55e;color:white':''}" onclick="enrollCourse('${c.title}',this)">${enrolled?'Enrolled ✅':'Enroll Course'}</button></div>`})}
+function enrollCourse(course,btn){if(!enrolledCourses.includes(course)){enrolledCourses.push(course);localStorage.setItem("enrolledCourses",JSON.stringify(enrolledCourses));saveCurrentStudentData();btn.innerText="Enrolled ✅";btn.style.background="#22c55e";btn.style.color="white";updateUI()}else alert("Already enrolled")}
+function renderLessons(){let list=document.getElementById("lessonList");list.innerHTML='<h2 style="margin-bottom:18px">Lessons</h2>';courses.forEach((c,i)=>{list.innerHTML+=`<div class="lesson-item" onclick="changeVideo('${c.video}','${c.title}',${i})"><h4>Lesson ${i+1}</h4><p>${c.title}</p></div>`})}
+function changeVideo(url,title,index){document.getElementById("courseVideo").src=url;document.getElementById("videoTitle").innerText=title;currentLesson=index}
+function completeLesson(){if(!completedLessons.includes(currentLesson)){completedLessons.push(currentLesson);localStorage.setItem("completedLessons",JSON.stringify(completedLessons));saveCurrentStudentData();alert("Lesson Completed ✅ Progress Updated");updateUI()}else alert("This lesson already completed")}
+
+function addCourse(){let title=document.getElementById("adminTitle").value.trim();let desc=document.getElementById("adminDesc").value.trim();let icon=document.getElementById("adminIcon").value.trim()||"fa-solid fa-code";let video=document.getElementById("adminVideo").value.trim()||"https://www.youtube.com/embed/qz0aGYrrlhU";if(title===""||desc===""){alert("Course title and description required");return}courses.push({title,desc,icon,video});localStorage.setItem("courses",JSON.stringify(courses));document.getElementById("adminTitle").value="";document.getElementById("adminDesc").value="";document.getElementById("adminIcon").value="";document.getElementById("adminVideo").value="";alert("Course Added Successfully");updateUI()}
+function deleteCourse(index){if(confirm("Delete this course?")){let removed=courses[index].title;courses.splice(index,1);enrolledCourses=enrolledCourses.filter(c=>c!==removed);completedLessons=completedLessons.filter(i=>i!==index);localStorage.setItem("courses",JSON.stringify(courses));localStorage.setItem("enrolledCourses",JSON.stringify(enrolledCourses));localStorage.setItem("completedLessons",JSON.stringify(completedLessons));updateUI()}}
+function renderAdminCourses(){let box=document.getElementById("adminCourseList");box.innerHTML="";courses.forEach((c,i)=>{box.innerHTML+=`<div style="background:#1e293b;padding:14px;border-radius:14px;margin-bottom:12px"><b>${c.title}</b><p style="color:#94a3b8;margin:8px 0">${c.desc}</p><button class="small-btn delete-btn" onclick="deleteCourse(${i})">Delete</button></div>`})}
+function downloadNote(title,content){let text=`${title}\n\nBuildWithHari Academy\n\n${content}\n\nCreated by Hari`;let blob=new Blob([text],{type:"text/plain"});let link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download=title.replaceAll(" ","_")+".txt";link.click()}
+
+
+function claimDailyReward(){
+let today=new Date().toLocaleDateString();
+if(lastRewardDate===today){
+alert("Today reward already claimed ✅");
+return;
+}
+lastRewardDate=today;
+xp+=50;
+level=Math.min(100,Math.floor(xp/100)+1);
+if(currentStudent){currentStudent.coins=(currentStudent.coins||0)+25;}
+localStorage.setItem("xp",xp);
+localStorage.setItem("level",level);
+saveCurrentStudentData();
+alert("Daily Reward Claimed 🎁 +50 XP +25 Coins");
+updateUI();
+}
+
+function bookmarkNote(title,desc){
+if(notesBookmarks.some(n=>n.title===title)){
+alert("Already bookmarked");
+return;
+}
+notesBookmarks.push({title:title,desc:desc,date:new Date().toLocaleDateString()});
+saveCurrentStudentData();
+alert("Note bookmarked 🔖");
+renderBookmarks();
+updateUI();
+}
+
+function renderDailyReward(){
+let today=new Date().toLocaleDateString();
+let claimed=lastRewardDate===today;
+if(document.getElementById("dailyRewardStatus")){document.getElementById("dailyRewardStatus").innerText=claimed?"Claimed ✅":"Ready 🎁";}
+if(document.getElementById("lastRewardDate")){document.getElementById("lastRewardDate").innerText=lastRewardDate||"Not claimed";}
+if(document.getElementById("rewardCoinsView")){document.getElementById("rewardCoinsView").innerText=currentStudent?(currentStudent.coins||0):0;}
+if(document.getElementById("rewardXPView")){document.getElementById("rewardXPView").innerText=xp;}
+if(document.getElementById("rewardDash")){document.getElementById("rewardDash").innerText=claimed?"Claimed":"Ready";}
+}
+
+function renderBookmarks(){
+let box=document.getElementById("bookmarkList");
+if(!box)return;
+box.innerHTML="";
+if(notesBookmarks.length===0){
+box.innerHTML="<p style='color:#94a3b8'>No bookmarked notes yet.</p>";
+return;
+}
+notesBookmarks.forEach((n,i)=>{
+box.innerHTML+=`<div class="bookmark-item"><div><h3>🔖 ${n.title}</h3><p>${n.desc}</p><p style="color:#94a3b8">Saved: ${n.date}</p></div><div><button class="small-btn" onclick="downloadNote('${n.title}','${n.desc}')">Download</button><button class="small-btn delete-btn" onclick="removeBookmark(${i})">Remove</button></div></div>`;
+});
+}
+
+function removeBookmark(index){
+notesBookmarks.splice(index,1);
+saveCurrentStudentData();
+renderBookmarks();
+updateUI();
+}
+
+function uploadAssignment(){let title=document.getElementById("assignTitle").value;let file=document.getElementById("assignFile").files[0];if(title===""||!file){alert("Assignment title and file required");return}assignments.push({title:title,file:file.name,date:new Date().toLocaleDateString(),status:"Submitted",reviewStatus:"Pending Review",feedback:"",mentor:"Admin"});localStorage.setItem("assignments",JSON.stringify(assignments));saveCurrentStudentData();document.getElementById("assignTitle").value="";document.getElementById("assignFile").value="";alert("Assignment Uploaded Successfully");renderAssignments()}
+function renderAssignments(){
+let box=document.getElementById("assignmentList");
+if(!box)return;
+box.innerHTML="";
+if(assignments.length===0){box.innerHTML="<p style='color:#94a3b8'>No assignments uploaded yet.</p>";return}
+assignments.forEach((a,i)=>{
+let status=a.reviewStatus||"Pending Review";
+let feedback=a.feedback||"";
+box.innerHTML+=`<div style="background:#1e293b;padding:14px;border-radius:14px;margin-bottom:12px">
+<h3>${a.title}</h3>
+<p>File: ${a.file}</p>
+<p>Date: ${a.date}</p>
+<p>Status: ✅ ${a.status}</p>
+<p>Review: <b>${status}</b></p>
+${feedback?`<div class="feedback-message"><b>Mentor Feedback:</b><br>${feedback}</div>`:`<p style="color:#94a3b8">Feedback not added yet.</p>`}
+<button class="small-btn delete-btn" onclick="deleteAssignment(${i})">Delete</button>
+</div>`
+})
+}
+function deleteAssignment(index){assignments.splice(index,1);localStorage.setItem("assignments",JSON.stringify(assignments));saveCurrentStudentData();renderAssignments()}
+
+function submitProject(){
+let title=document.getElementById("projectTitle").value.trim();
+let desc=document.getElementById("projectDesc").value.trim();
+let link=document.getElementById("projectLink").value.trim();
+let fileInput=document.getElementById("projectFile");
+let file=fileInput.files[0];
+
+if(title===""||desc===""){
+alert("Project title and description required");
+return;
+}
+
+function saveProject(fileDataUrl="",fileName="No file",fileType=""){
+projects.push({
+title:title,
+desc:desc,
+link:link,
+file:fileName,
+fileDataUrl:fileDataUrl,
+fileType:fileType,
+date:new Date().toLocaleDateString(),
+status:"Pending"
+});
+
+document.getElementById("projectTitle").value="";
+document.getElementById("projectDesc").value="";
+document.getElementById("projectLink").value="";
+fileInput.value="";
+
+saveCurrentStudentData();
+alert("Project Submitted Successfully. Admin approval pending.");
+renderMyProjects();
+renderAdminProjects();
+renderProjectGallery();
+}
+
+if(file){
+if(file.size > 1024 * 1024 * 2){
+alert("File size 2MB-ku mela irukku. Please small file upload pannunga or project link use pannunga.");
+return;
+}
+let reader=new FileReader();
+reader.onload=function(e){
+saveProject(e.target.result,file.name,file.type);
+};
+reader.readAsDataURL(file);
+}else{
+saveProject();
+}
+}
+
+function getProjectOpenButtons(p){
+let buttons="";
+if(p.link){
+buttons += `<a class="small-btn" href="${p.link}" target="_blank">Open Link</a> `;
+}
+if(p.fileDataUrl){
+buttons += `<a class="small-btn" href="${p.fileDataUrl}" target="_blank" download="${p.file||'project-file'}">Open File</a>`;
+}
+return buttons || "-";
+}
+
+function renderMyProjects(){
+let box=document.getElementById("myProjectList");
+if(!box)return;
+box.innerHTML="";
+if(projects.length===0){
+box.innerHTML="<p style='color:#94a3b8'>No projects submitted yet.</p>";
+return;
+}
+projects.forEach((p,i)=>{
+let color=p.status==="Approved"?"#22c55e":p.status==="Rejected"?"#ef4444":"#f59e0b";
+box.innerHTML+=`<div style="background:#1e293b;padding:14px;border-radius:14px;margin-bottom:12px">
+<h3>${p.title}</h3>
+<p>${p.desc}</p>
+<p>Open: ${getProjectOpenButtons(p)}</p>
+<p>File: ${p.file||"-"}</p>
+<p>Date: ${p.date}</p>
+<p>Status: <b style="color:${color}">${p.status}</b></p>
+<button class="small-btn delete-btn" onclick="deleteMyProject(${i})">Delete</button>
+</div>`;
+});
+}
+
+function deleteMyProject(index){
+if(confirm("Delete this project?")){
+projects.splice(index,1);
+saveCurrentStudentData();
+renderMyProjects();
+renderAdminProjects();
+renderProjectGallery();
+}
+}
+
+function getAllProjects(){
+let all=[];
+students.forEach(s=>{
+(s.projects||[]).forEach((p,i)=>{
+all.push({...p,studentId:s.id,studentName:s.name,email:s.email,index:i});
+});
+});
+return all;
+}
+
+function renderAdminProjects(){
+let box=document.getElementById("adminProjectList");
+if(!box)return;
+let all=getAllProjects();
+box.innerHTML="";
+if(all.length===0){
+box.innerHTML="<p style='color:#94a3b8'>No project submissions yet.</p>";
+return;
+}
+all.forEach(p=>{
+let color=p.status==="Approved"?"#22c55e":p.status==="Rejected"?"#ef4444":"#f59e0b";
+box.innerHTML+=`<div style="background:#1e293b;padding:14px;border-radius:14px;margin-bottom:12px">
+<h3>${p.title}</h3>
+<p>Student: <b>${p.studentName}</b> (${p.studentId})</p>
+<p>${p.desc}</p>
+<p>Open: ${getProjectOpenButtons(p)}</p>
+<p>File: ${p.file||"-"}</p>
+<p>Status: <b style="color:${color}">${p.status}</b></p>
+<button class="small-btn done-btn" onclick="updateProjectStatus('${p.studentId}',${p.index},'Approved')">Approve</button>
+<button class="small-btn delete-btn" onclick="updateProjectStatus('${p.studentId}',${p.index},'Rejected')">Reject</button>
+</div>`;
+});
+}
+
+function updateProjectStatus(studentId,index,status){
+let student=students.find(s=>s.id===studentId);
+if(!student||!student.projects||!student.projects[index])return;
+student.projects[index].status=status;
+students=students.map(s=>s.id===studentId?student:s);
+localStorage.setItem("students",JSON.stringify(students));
+if(currentStudent && currentStudent.id===studentId){
+currentStudent=student;
+loadCurrentStudentData();
+localStorage.setItem("currentStudent",JSON.stringify(currentStudent));
+}
+renderAdminProjects();
+renderMyProjects();
+renderProjectGallery();
+renderRegisteredStudents();
+alert("Project "+status);
+}
+
+function renderProjectGallery(){
+let box=document.getElementById("projectGallery");
+if(!box)return;
+let approved=getAllProjects().filter(p=>p.status==="Approved");
+box.innerHTML="";
+if(approved.length===0){
+box.innerHTML="<p style='color:#94a3b8'>No approved projects yet.</p>";
+return;
+}
+approved.forEach(p=>{
+box.innerHTML+=`<div class="card">
+<i class="fa-solid fa-laptop-code"></i>
+<h3>${p.title}</h3>
+<p>${p.desc}</p>
+<p>By: <b>${p.studentName}</b></p>
+<p>Student ID: <b>${p.studentId}</b></p>
+${getProjectOpenButtons(p)}
+</div>`;
+});
+}
+
+function addNotification(){let title=document.getElementById("notifyTitle").value;let msg=document.getElementById("notifyMsg").value;if(title===""||msg===""){alert("Notification title and message required");return}notifications.push({title:title,msg:msg,date:new Date().toLocaleDateString()});localStorage.setItem("notifications",JSON.stringify(notifications));saveCurrentStudentData();document.getElementById("notifyTitle").value="";document.getElementById("notifyMsg").value="";alert("Notification Added Successfully");renderNotifications()}
+function renderNotifications(){let box=document.getElementById("customNotifications");if(!box)return;box.innerHTML="";notifications.forEach((n,i)=>{box.innerHTML+=`<div class="card"><h3>🔔 ${n.title}</h3><p>${n.msg}</p><p>Date: ${n.date}</p><button class="small-btn delete-btn" onclick="deleteNotification(${i})">Delete</button></div>`})}
+function deleteNotification(index){notifications.splice(index,1);localStorage.setItem("notifications",JSON.stringify(notifications));saveCurrentStudentData();renderNotifications()}
+
+function renderChat(){let box=document.getElementById("chatBox");if(!box)return;box.innerHTML="";chatMessages.forEach(c=>{box.innerHTML+=`<div class="chat-row ${c.sender}"><span class="chat-bubble">${c.msg}</span></div>`});box.scrollTop=box.scrollHeight}
+function sendMessage(){let input=document.getElementById("chatInput");let msg=input.value.trim();if(msg==="")return;chatMessages.push({sender:"user",msg:msg});let m=msg.toLowerCase();let reply="Thanks for your message. Our support team will contact you soon.";if(m.includes("course"))reply="Courses page open pannitu unga course enroll pannunga.";else if(m.includes("certificate"))reply="Certificate unlock panna all lessons complete panna vendum.";else if(m.includes("quiz"))reply="Daily Quiz-la 5 questions irukkum. Maximum 50 score per day.";else if(m.includes("assignment"))reply="Assignments page-la title + file select pannitu upload pannunga.";else if(m.includes("score")||m.includes("xp"))reply="Score, XP and Level unga Profile and Leaderboard-la automatic save aagum.";chatMessages.push({sender:"bot",msg:reply});localStorage.setItem("chatMessages",JSON.stringify(chatMessages));saveCurrentStudentData();input.value="";renderChat()}
+
+
+function renderStudentFeedback(){
+let box=document.getElementById("studentFeedbackBox");
+if(!box)return;
+box.innerHTML="";
+let reviewed=assignments.filter(a=>a.feedback||a.reviewStatus);
+if(reviewed.length===0){box.innerHTML="<p style='color:#94a3b8'>No mentor feedback yet.</p>";return;}
+reviewed.slice().reverse().forEach((a,i)=>{
+let status=a.reviewStatus||"Pending Review";
+box.innerHTML+=`<div class="feedback-card">
+<h3>${a.title}</h3>
+<p>File: ${a.file||"No file"}</p>
+<span class="feedback-status">${status}</span>
+${a.feedback?`<div class="feedback-message"><b>Mentor Feedback:</b><br>${a.feedback}</div>`:`<p style="color:#94a3b8">Feedback pending.</p>`}
+</div>`;
+});
+}
+
+function renderAdminFeedback(){
+let box=document.getElementById("adminFeedbackList");
+if(!box)return;
+box.innerHTML="";
+let has=false;
+students.forEach(st=>{
+(st.assignments||[]).forEach((a,i)=>{
+has=true;
+let status=a.reviewStatus||"Pending Review";
+box.innerHTML+=`<div class="feedback-card">
+<h3>${a.title}</h3>
+<p>Student: <b>${st.name}</b> (${st.id})</p>
+<p>File: ${a.file||"No file"}</p>
+<p>Date: ${a.date||"-"}</p>
+<span class="feedback-status">${status}</span>
+<div class="feedback-actions">
+<textarea id="fb_${st.id}_${i}" placeholder="Write mentor feedback...">${a.feedback||""}</textarea>
+<button class="small-btn done-btn" onclick="submitMentorFeedback('${st.id}',${i},'Reviewed')">Send Feedback</button>
+<button class="small-btn" onclick="submitMentorFeedback('${st.id}',${i},'Needs Improvement')" style="background:#f59e0b;color:#020617">Needs Improvement</button>
+<button class="small-btn" onclick="submitMentorFeedback('${st.id}',${i},'Approved')" style="background:#22c55e;color:white">Approve</button>
+</div>
+</div>`;
+});
+});
+if(!has){box.innerHTML="<p style='color:#94a3b8'>No assignments submitted yet.</p>";}
+}
+
+function submitMentorFeedback(studentId,index,status){
+let st=students.find(s=>s.id===studentId);
+if(!st||!st.assignments||!st.assignments[index]){alert("Assignment not found");return;}
+let msg=document.getElementById(`fb_${studentId}_${index}`).value.trim();
+if(msg===""){alert("Feedback message required");return;}
+st.assignments[index].feedback=msg;
+st.assignments[index].reviewStatus=status;
+st.assignments[index].mentor="Admin";
+st.assignments[index].reviewDate=new Date().toLocaleDateString();
+if(currentStudent&&currentStudent.id===studentId){assignments=st.assignments;currentStudent.assignments=assignments;}
+students=students.map(s=>s.id===studentId?st:s);
+localStorage.setItem("students",JSON.stringify(students));
+localStorage.setItem("currentStudent",JSON.stringify(currentStudent));
+alert("Feedback sent successfully ✅");
+updateUI();
+}
+
+
+function getWeekNumber(){
+let d=new Date();
+d=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+let day=d.getUTCDay()||7;
+d.setUTCDate(d.getUTCDate()+4-day);
+let yearStart=new Date(Date.UTC(d.getUTCFullYear(),0,1));
+let week=Math.ceil((((d-yearStart)/86400000)+1)/7);
+return d.getUTCFullYear()+"-W"+week;
+}
+function getCurrentChallenge(){
+let weekKey=getWeekNumber();
+let weekNum=parseInt(weekKey.split("W")[1])||1;
+let challenge=weeklyChallenges[weekNum % weeklyChallenges.length];
+return {...challenge,weekKey};
+}
+function renderWeeklyChallenge(){
+let c=getCurrentChallenge();
+let t=document.getElementById("challengeTitle");
+if(!t)return;
+t.innerText=c.title;
+document.getElementById("challengeDesc").innerText=c.desc;
+document.getElementById("challengeReward").innerText=c.rewardXP+" XP + "+c.rewardCoins+" Coins + "+c.badge+" Badge";
+document.getElementById("challengeDeadline").innerText=c.weekKey;
+renderChallengeBadges();
+renderMyChallengeSubmissions();
+renderChallengeLeaderboard();
+}
+function submitWeeklyChallenge(){
+let c=getCurrentChallenge();
+let title=document.getElementById("challengeSolutionTitle").value.trim();
+let link=document.getElementById("challengeSolutionLink").value.trim();
+let note=document.getElementById("challengeSolutionNote").value.trim();
+if(title==="" || link===""){alert("Solution title and link required");return;}
+let already=challengeSubmissions.some(x=>x.weekKey===c.weekKey && x.studentId===(profile.id||"guest"));
+if(already){alert("This week challenge already submitted");return;}
+let submission={id:Date.now(),weekKey:c.weekKey,challenge:c.title,student:profile.name,studentId:profile.id||"guest",title,link,note,date:new Date().toLocaleDateString(),score:100};
+challengeSubmissions.push(submission);
+localStorage.setItem("challengeSubmissions",JSON.stringify(challengeSubmissions));
+xp+=c.rewardXP;
+level=Math.min(100,Math.floor(xp/100)+1);
+if(currentStudent){currentStudent.coins=(currentStudent.coins||0)+c.rewardCoins;currentStudent.challengeBadges=currentStudent.challengeBadges||[];if(!currentStudent.challengeBadges.includes(c.badge))currentStudent.challengeBadges.push(c.badge);} 
+localStorage.setItem("xp",xp);localStorage.setItem("level",level);
+saveCurrentStudentData();
+document.getElementById("challengeSolutionTitle").value="";
+document.getElementById("challengeSolutionLink").value="";
+document.getElementById("challengeSolutionNote").value="";
+alert("Weekly Challenge Submitted ✅ Badge Reward Unlocked!");
+updateUI();
+}
+function renderChallengeBadges(){
+let box=document.getElementById("challengeBadges");
+if(!box)return;
+let badges=currentStudent?.challengeBadges||[];
+if(badges.length===0){box.innerHTML="<p style='color:#94a3b8'>No challenge badges yet.</p>";return;}
+box.innerHTML=badges.map(b=>`<span class="challenge-badge">🏅 ${b}</span>`).join("");
+}
+function renderMyChallengeSubmissions(){
+let box=document.getElementById("myChallengeSubmissions");
+if(!box)return;
+let mine=challengeSubmissions.filter(x=>x.studentId===(profile.id||"guest"));
+if(mine.length===0){box.innerHTML="<p style='color:#94a3b8'>No challenge submissions yet.</p>";return;}
+box.innerHTML="";
+mine.slice().reverse().forEach(s=>{box.innerHTML+=`<div style="background:#1e293b;padding:14px;border-radius:14px;margin-bottom:10px"><h3>${s.challenge}</h3><p>${s.title}</p><p>Week: ${s.weekKey}</p><p>Status: ✅ Submitted</p><a class="small-btn" href="${s.link}" target="_blank">Open Solution</a></div>`});
+}
+function renderChallengeLeaderboard(){
+let box=document.getElementById("challengeLeaderboard");
+if(!box)return;
+let totals={};
+challengeSubmissions.forEach(s=>{let id=s.studentId||s.student; if(!totals[id])totals[id]={name:s.student,score:0,count:0}; totals[id].score+=(s.score||100); totals[id].count++;});
+let rows=Object.values(totals).sort((a,b)=>b.score-a.score);
+if(rows.length===0){box.innerHTML="<p style='color:#94a3b8'>No challenge leaderboard yet.</p>";return;}
+box.innerHTML="";
+rows.forEach((r,i)=>{let medal=i===0?"🥇":i===1?"🥈":i===2?"🥉":"🏅";box.innerHTML+=`<div class="challenge-rank"><div><b>${medal} #${i+1} ${r.name}</b><p style="color:#94a3b8">${r.count} submissions</p></div><h3>${r.score}</h3></div>`});
+}
+function addForumPost(){
+let title=document.getElementById("forumTitle").value.trim();
+let question=document.getElementById("forumQuestion").value.trim();
+if(title==="" || question===""){alert("Title and doubt required");return;}
+forumPosts.unshift({id:Date.now(),title,question,author:profile.name,studentId:profile.id||"guest",date:new Date().toLocaleDateString(),likes:0,likedBy:[],replies:[]});
+localStorage.setItem("forumPosts",JSON.stringify(forumPosts));
+document.getElementById("forumTitle").value="";
+document.getElementById("forumQuestion").value="";
+renderForum();
+}
+function likeForumPost(id){
+let p=forumPosts.find(x=>x.id===id); if(!p)return;
+p.likedBy=p.likedBy||[];
+let uid=profile.id||"guest";
+if(p.likedBy.includes(uid)){alert("Already liked");return;}
+p.likes=(p.likes||0)+1;p.likedBy.push(uid);
+localStorage.setItem("forumPosts",JSON.stringify(forumPosts));
+renderForum();
+}
+function addForumReply(id){
+let input=document.getElementById("replyInput"+id);
+let msg=input.value.trim();
+if(msg==="")return;
+let p=forumPosts.find(x=>x.id===id); if(!p)return;
+p.replies=p.replies||[];
+p.replies.push({author:profile.name,studentId:profile.id||"guest",msg,date:new Date().toLocaleDateString(),likes:0});
+localStorage.setItem("forumPosts",JSON.stringify(forumPosts));
+input.value="";
+renderForum();
+}
+function deleteForumPost(id){
+let p=forumPosts.find(x=>x.id===id); if(!p)return;
+if((p.studentId!==(profile.id||"guest")) && !adminUnlocked){alert("Only post owner or admin can delete");return;}
+forumPosts=forumPosts.filter(x=>x.id!==id);
+localStorage.setItem("forumPosts",JSON.stringify(forumPosts));
+renderForum();
+}
+function renderForum(){
+let box=document.getElementById("forumList");
+if(!box)return;
+if(forumPosts.length===0){box.innerHTML="<div class='card'><p style='color:#94a3b8'>No doubts posted yet. Be the first to ask!</p></div>";return;}
+box.innerHTML="";
+forumPosts.forEach(p=>{
+let replies=(p.replies||[]).map(r=>`<div class="forum-reply"><b>${r.author}</b><p>${r.msg}</p><small>${r.date}</small></div>`).join("");
+let canDelete=(p.studentId===(profile.id||"guest"))||adminUnlocked;
+box.innerHTML+=`<div class="forum-post"><h3>${p.title}</h3><div class="forum-meta">By ${p.author} • ${p.date}</div><p style="color:#cbd5e1">${p.question}</p><button class="like-btn" onclick="likeForumPost(${p.id})">❤️ Like ${p.likes||0}</button>${canDelete?` <button class="small-btn delete-btn" onclick="deleteForumPost(${p.id})">Delete</button>`:""}<br><br><h4>Replies</h4>${replies||"<p style='color:#94a3b8'>No replies yet.</p>"}<div style="display:flex;gap:10px;margin-top:12px"><input id="replyInput${p.id}" placeholder="Write a reply..." onkeydown="if(event.key==='Enter')addForumReply(${p.id})"><button class="small-btn" onclick="addForumReply(${p.id})">Reply</button></div></div>`;
+});
+}
+
+function checkDailyQuiz(){if(lastQuizDate!==todayDate){todayScore=0;currentQuiz=0;lastQuizDate=todayDate;localStorage.setItem("todayScore",0);localStorage.setItem("currentQuiz",0);localStorage.setItem("lastQuizDate",todayDate);saveCurrentStudentData()}loadQuestion()}
+function loadQuestion(){
+document.getElementById("todayScore").innerText=todayScore;document.getElementById("quizScore").innerText=quizScore;
+if(currentQuiz>=dailyQuestions.length){
+let percentage=(todayScore/50)*100;let grade="C";let emoji="🙂";let color="#f59e0b";
+if(todayScore>=50){grade="A+";emoji="🏆";color="#22c55e"}else if(todayScore>=40){grade="A";emoji="🔥";color="#38bdf8"}else if(todayScore>=30){grade="B";emoji="⭐";color="#a855f7"}
+document.getElementById("dailyStatus").innerHTML=`<div class="result-top">${emoji} Daily Quiz Finished</div>`;
+document.getElementById("quizBox").innerHTML=`<div class="result-card"><h1 class="result-grade" style="color:${color}">${grade}</h1><h2 class="result-score">${todayScore}/50</h2><div style="width:100%;height:18px;background:#1e293b;border-radius:20px;overflow:hidden;margin:25px 0"><div style="width:${percentage}%;height:100%;background:${color};border-radius:20px"></div></div><p style="font-size:22px;color:#cbd5e1;margin-top:15px">Accuracy: ${percentage}%</p><p style="font-size:20px;color:#94a3b8;margin-top:15px">Come back tomorrow for the next challenge 🚀</p><div class="result-stats"><div class="result-stat">🏆 Score<br><b>${todayScore}</b></div><div class="result-stat">⚡ XP<br><b>${xp}</b></div><div class="result-stat">🎮 Level<br><b>${level}</b></div></div></div>`;
+return}
+document.getElementById("dailyStatus").innerHTML="<h3>Question "+(currentQuiz+1)+" of "+dailyQuestions.length+"</h3>";let q=dailyQuestions[currentQuiz];document.getElementById("quizQuestion").innerText=q.q;let optionBox=document.getElementById("quizOptions");optionBox.innerHTML="";q.options.forEach((opt,idx)=>{optionBox.innerHTML+=`<button class="quiz-option" onclick="answerDailyQuiz(${idx})">${opt}</button>`})}
+function answerDailyQuiz(index){let q=dailyQuestions[currentQuiz];if(q.options[index]===q.answer){todayScore+=10;quizScore+=10;xp+=100;level=Math.min(100,Math.floor(xp/100)+1);alert("✅ Correct! +10 Score +100 XP")}else{alert("❌ Wrong Answer! No retry for this question")}currentQuiz++;localStorage.setItem("todayScore",todayScore);localStorage.setItem("quizScore",quizScore);localStorage.setItem("currentQuiz",currentQuiz);localStorage.setItem("lastQuizDate",todayDate);localStorage.setItem("xp",xp);localStorage.setItem("level",level);saveCurrentStudentData();updateUI();loadQuestion()}
+
+function getProgress(){if(courses.length===0)return 0;return Math.round((completedLessons.length/courses.length)*100)}
+function getRankBadge(){let rank="Beginner",badge="Starter";if(quizScore>=100){rank="Intermediate";badge="Rising Coder"}if(quizScore>=300){rank="Advanced";badge="Code Master"}if(quizScore>=500){rank="Expert";badge="BuildWithHari Pro"}if(quizScore>=1000){rank="Legend";badge="Coding King 👑"}return{rank,badge}}
+function renderLeaderboard(){
+let allStudents=students.map(s=>({name:s.name,score:s.score||0,xp:s.xp||0,level:s.level||1,id:s.id}));
+globalStudents.forEach(g=>allStudents.push(g));
+allStudents.sort((a,b)=>b.score-a.score);
+let box=document.getElementById("leaderboardList");
+box.innerHTML="";
+allStudents.forEach((s,i)=>{
+let medal=i===0?"🥇":i===1?"🥈":i===2?"🥉":"🏅";
+box.innerHTML+=`<div class="card"><h2>${medal} #${i+1}</h2><h3>${s.name}</h3><p>${s.id?"ID: <b>"+s.id+"</b>":""}</p><p>Score: <b>${s.score}</b></p><p>XP: <b>${s.xp}</b></p><p>Level: <b>${s.level}</b></p></div>`;
+});
+}
+
+
+
+function getStudentPlanAmount(student){
+let plan=(student.plan||student.membership||"Free").toLowerCase();
+if(plan.includes("premium")) return 999;
+if(plan.includes("pro")) return 499;
+return 0;
+}
+
+function getAllStudentProjects(){
+let all=[];
+students.forEach(s=>{
+(s.projects||[]).forEach(p=>all.push({...p,student:s.name,studentId:s.id}));
+});
+return all;
+}
+
+function renderAdminAnalytics(){
+if(!document.getElementById("totalStudentsAdmin")) return;
+let totalStudents=students.length;
+let totalCourses=courses.length;
+let totalAssignments=students.reduce((sum,s)=>sum+(s.assignments||[]).length,0);
+let allProjects=getAllStudentProjects();
+let totalProjects=allProjects.length;
+let totalRevenue=students.reduce((sum,s)=>sum+getStudentPlanAmount(s),0);
+let avgProgress=0;
+if(students.length>0){
+avgProgress=Math.round(students.reduce((sum,s)=>{
+let done=(s.completedLessons||[]).length;
+let total=courses.length || 1;
+return sum+Math.round((done/total)*100);
+},0)/students.length);
+}
+
+document.getElementById("totalStudentsAdmin").innerText=totalStudents;
+document.getElementById("totalCoursesAdmin").innerText=totalCourses;
+document.getElementById("totalAssignmentsAdmin").innerText=totalAssignments;
+document.getElementById("totalProjectsAdmin").innerText=totalProjects;
+document.getElementById("totalRevenueAdmin").innerText="₹"+totalRevenue.toLocaleString("en-IN");
+document.getElementById("avgProgressAdmin").innerText=avgProgress+"%";
+
+renderWeeklyProgressChart();
+renderRevenueOverview();
+}
+
+function renderWeeklyProgressChart(){
+let box=document.getElementById("weeklyProgressChart");
+if(!box) return;
+let days=[];
+for(let i=6;i>=0;i--){
+let d=new Date();
+d.setDate(d.getDate()-i);
+let label=d.toLocaleDateString("en-US",{weekday:"short"});
+let date=d.toLocaleDateString();
+let count=students.reduce((sum,s)=>sum+((s.attendance||[]).includes(date)?1:0),0);
+// fallback: show small demo shape if no attendance yet
+if(count===0 && students.length>0){ count=Math.max(0, Math.round((students.length*((7-i)%4))/4)); }
+days.push({label,count});
+}
+let max=Math.max(...days.map(d=>d.count),1);
+box.innerHTML="";
+days.forEach(d=>{
+let h=Math.max(8,Math.round((d.count/max)*170));
+box.innerHTML+=`<div class="bar-item"><div class="bar-value">${d.count}</div><div class="bar" style="height:${h}px"></div><div class="bar-label">${d.label}</div></div>`;
+});
+}
+
+function renderRevenueOverview(){
+let box=document.getElementById("revenueOverview");
+if(!box) return;
+let free=students.filter(s=>getStudentPlanAmount(s)===0).length;
+let pro=students.filter(s=>getStudentPlanAmount(s)===499).length;
+let premium=students.filter(s=>getStudentPlanAmount(s)===999).length;
+let revenue=students.reduce((sum,s)=>sum+getStudentPlanAmount(s),0);
+box.innerHTML=`
+<div class="revenue-row"><span>Free students</span><b>${free}</b></div>
+<div class="revenue-row"><span>Pro students × ₹499</span><b>₹${(pro*499).toLocaleString("en-IN")}</b></div>
+<div class="revenue-row"><span>Premium students × ₹999</span><b>₹${(premium*999).toLocaleString("en-IN")}</b></div>
+<div class="revenue-row"><span>Total revenue</span><b>₹${revenue.toLocaleString("en-IN")}</b></div>
+<p style="color:#94a3b8;margin-top:15px">Tip: add <b>plan:"Pro"</b> or <b>plan:"Premium"</b> to student data when payment system is added.</p>
+`;
+}
+
+
+function runCodeEditor(){
+let html=document.getElementById("htmlCode")?.value || "";
+let css=document.getElementById("cssCode")?.value || "";
+let js=document.getElementById("jsCode")?.value || "";
+let preview=document.getElementById("codePreview");
+if(!preview) return;
+let output=`<!DOCTYPE html><html><head><style>${css}</style></head><body>${html}<script>${js}<\/script></body></html>`;
+preview.srcdoc=output;
+}
+
+function saveCodeEditor(){
+if(!currentStudent){alert("Please login first");return;}
+currentStudent.codeHtml=document.getElementById("htmlCode").value;
+currentStudent.codeCss=document.getElementById("cssCode").value;
+currentStudent.codeJs=document.getElementById("jsCode").value;
+saveCurrentStudentData();
+alert("Code Saved Successfully ✅");
+}
+
+function clearCodeEditor(){
+if(!confirm("Clear editor code?")) return;
+document.getElementById("htmlCode").value="";
+document.getElementById("cssCode").value="";
+document.getElementById("jsCode").value="";
+runCodeEditor();
+saveCodeEditor();
+}
+
+function renderCodeEditor(){
+if(!document.getElementById("htmlCode")) return;
+let source=currentStudent || profile;
+document.getElementById("htmlCode").value=source.codeHtml || `<h1>Hello BuildWithHari</h1>\n<p>My first live code output.</p>`;
+document.getElementById("cssCode").value=source.codeCss || `body{font-family:Arial;background:#0f172a;color:white;text-align:center;padding:40px}\nh1{color:#38bdf8}`;
+document.getElementById("jsCode").value=source.codeJs || `console.log("Welcome to BuildWithHari Academy")`;
+runCodeEditor();
+}
+
+function renderPublicPortfolio(){
+let box=document.getElementById("portfolioBox");
+if(!box) return;
+let rb=getRankBadge();
+let approvedProjects=(projects||[]).filter(p=>p.status==="Approved");
+let badges=(currentStudent&&currentStudent.challengeBadges?currentStudent.challengeBadges:[]);
+let progress=getProgress();
+box.innerHTML=`
+<div class="portfolio-hero">
+<div class="portfolio-avatar"><i class="fa-solid fa-user-graduate"></i></div>
+<div>
+<h1>${profile.name}</h1>
+<p style="color:#94a3b8;margin:8px 0">Student ID: <b>${profile.id||"---"}</b> • ${profile.email||""}</p>
+<span class="portfolio-pill">🏆 Score: ${quizScore}</span>
+<span class="portfolio-pill">⚡ XP: ${xp}</span>
+<span class="portfolio-pill">🎮 Level: ${level}</span>
+<span class="portfolio-pill">⭐ Rank: ${rb.rank}</span>
+<span class="portfolio-pill">📚 Progress: ${progress}%</span>
+</div>
+</div>
+<br>
+<div class="grid">
+<div class="card"><h3>Achievement Badges</h3><div>${badges.length?badges.map(b=>`<span class="portfolio-pill">🏅 ${b}</span>`).join(""):"<p style='color:#94a3b8'>No challenge badges yet.</p>"}</div></div>
+<div class="card"><h3>Certificate Status</h3><p>${progress>=100?"✅ Certificate unlocked":"🔒 Complete all lessons to unlock certificate"}</p></div>
+</div>
+<br>
+<div class="card">
+<h3>Approved Project Gallery</h3>
+<div id="portfolioProjects">
+${approvedProjects.length?approvedProjects.map(p=>`
+<div class="public-project">
+<h3>${p.title}</h3>
+<p>${p.desc||""}</p>
+<p>Status: ✅ Approved</p>
+${p.link?`<a class="small-btn" href="${p.link}" target="_blank">Open Link</a>`:""}
+${p.fileURL?`<a class="small-btn" href="${p.fileURL}" target="_blank">Open File</a>`:""}
+</div>`).join(""):"<p style='color:#94a3b8'>No approved projects yet.</p>"}
+</div>
+</div>`;
+}
+
+
+
+/* ADMIN MANAGED TIMELINE / GOALS / CHALLENGE */
+function adminAddTimelineStep(){
+let title=document.getElementById("adminTimelineTitle")?.value.trim();
+let desc=document.getElementById("adminTimelineDesc")?.value.trim();
+if(!title || !desc){alert("Timeline title and description required");return;}
+adminTimelineSteps.push({title,desc});
+localStorage.setItem("adminTimelineSteps",JSON.stringify(adminTimelineSteps));
+document.getElementById("adminTimelineTitle").value="";
+document.getElementById("adminTimelineDesc").value="";
+alert("Timeline step added by Admin ✅");
+updateUI();
+}
+function adminDeleteTimelineStep(index){
+if(!confirm("Delete this timeline step?"))return;
+adminTimelineSteps.splice(index,1);
+students.forEach(s=>{s.timelineCompleted=(s.timelineCompleted||[]).filter(i=>i!==index)});
+localStorage.setItem("adminTimelineSteps",JSON.stringify(adminTimelineSteps));
+localStorage.setItem("students",JSON.stringify(students));
+updateUI();
+}
+function renderAdminTimelineList(){
+let box=document.getElementById("adminTimelineList"); if(!box)return;
+box.innerHTML="";
+if(adminTimelineSteps.length===0){box.innerHTML="<p style='color:#94a3b8'>No timeline steps.</p>";return;}
+adminTimelineSteps.forEach((s,i)=>{box.innerHTML+=`<div class="admin-mini-list"><h3>${i+1}. ${s.title}</h3><p>${s.desc}</p><button class="small-btn delete-btn" onclick="adminDeleteTimelineStep(${i})">Delete</button></div>`});
+}
+function renderTimeline(){
+let box=document.getElementById("courseTimelineBox"); if(!box)return;
+let completed=timelineCompleted||[];
+let total=adminTimelineSteps.length || 1;
+let percent=Math.round((completed.length/total)*100);
+document.getElementById("timelineProgressBar").style.width=percent+"%";
+document.getElementById("timelineProgressText").innerText=percent+"%";
+if(document.getElementById("timelineDash"))document.getElementById("timelineDash").innerText=percent+"%";
+box.innerHTML="";
+if(adminTimelineSteps.length===0){box.innerHTML="<p style='color:#94a3b8'>Admin timeline steps add panna vendum.</p>";return;}
+adminTimelineSteps.forEach((step,i)=>{
+let done=completed.includes(i);
+let active=!done && i===completed.length;
+let cls=done?"done":active?"active":"locked";
+box.innerHTML+=`<div class="timeline-item ${cls}"><div class="timeline-dot">${done?'✓':i+1}</div><div><h3>${step.title}</h3><p style="color:#94a3b8">${step.desc}</p><div class="timeline-actions">${done?'<span class="small-btn done-btn">Completed</span>':`<button class="small-btn" onclick="completeTimelineStep(${i})">Mark Complete</button>`}</div></div></div>`;
+});
+}
+function completeTimelineStep(index){
+if(timelineCompleted.includes(index)){alert("Already completed");return;}
+timelineCompleted.push(index);
+xp+=50;
+level=Math.min(100,Math.floor(xp/100)+1);
+if(currentStudent){currentStudent.coins=(currentStudent.coins||0)+10;}
+saveCurrentStudentData();
+alert("Timeline step completed ✅ +50 XP +10 Coins");
+updateUI();
+}
+function adminAddGoal(){
+let title=document.getElementById("adminGoalTitle")?.value.trim();
+let type=document.getElementById("adminGoalType")?.value || "Daily";
+if(!title){alert("Goal title required");return;}
+adminGoals.push({title,type});
+localStorage.setItem("adminGoals",JSON.stringify(adminGoals));
+document.getElementById("adminGoalTitle").value="";
+alert("Goal added by Admin ✅");
+updateUI();
+}
+function adminDeleteGoal(index){
+if(!confirm("Delete this goal?"))return;
+adminGoals.splice(index,1);
+students.forEach(s=>{s.goalCompleted=(s.goalCompleted||[]).filter(i=>i!==index)});
+localStorage.setItem("adminGoals",JSON.stringify(adminGoals));
+localStorage.setItem("students",JSON.stringify(students));
+updateUI();
+}
+function renderAdminGoalList(){
+let box=document.getElementById("adminGoalList"); if(!box)return;
+box.innerHTML="";
+if(adminGoals.length===0){box.innerHTML="<p style='color:#94a3b8'>No goals.</p>";return;}
+adminGoals.forEach((g,i)=>{box.innerHTML+=`<div class="admin-mini-list"><h3>${g.title}</h3><p>${g.type} Goal</p><button class="small-btn delete-btn" onclick="adminDeleteGoal(${i})">Delete</button></div>`});
+}
+function renderGoals(){
+let box=document.getElementById("goalsList"); if(!box)return;
+let completed=goalCompleted||[];
+let total=adminGoals.length;
+let done=completed.length;
+let percent=total?Math.round((done/total)*100):0;
+document.getElementById("totalGoalsText").innerText=total;
+document.getElementById("completedGoalsText").innerText=done;
+document.getElementById("goalSuccessText").innerText=percent+"%";
+document.getElementById("goalProgressBar").style.width=percent+"%";
+if(document.getElementById("goalsDash"))document.getElementById("goalsDash").innerText=done;
+box.innerHTML="";
+if(adminGoals.length===0){box.innerHTML="<p style='color:#94a3b8'>Admin goals add panna vendum.</p>";return;}
+adminGoals.forEach((g,i)=>{
+let isDone=completed.includes(i);
+box.innerHTML+=`<div class="goal-card ${isDone?'done':''}"><div><h3>${isDone?'✅':'🎯'} ${g.title}</h3><p class="goal-meta">${g.type} Goal • Added by Admin</p></div><div>${isDone?'<span class="small-btn done-btn">Completed</span>':`<button class="small-btn" onclick="completeAdminGoal(${i})">Complete</button>`}</div></div>`;
+});
+}
+function completeAdminGoal(index){
+if(goalCompleted.includes(index)){alert("Already completed");return;}
+let g=adminGoals[index];
+goalCompleted.push(index);
+let rewardXP=g.type==="Weekly"?150:50;
+let rewardCoins=g.type==="Weekly"?30:10;
+xp+=rewardXP;
+level=Math.min(100,Math.floor(xp/100)+1);
+if(currentStudent){currentStudent.coins=(currentStudent.coins||0)+rewardCoins;}
+saveCurrentStudentData();
+alert(`${g.type} goal completed ✅ +${rewardXP} XP +${rewardCoins} Coins`);
+updateUI();
+}
+function adminAddChallenge(){
+let title=document.getElementById("adminChallengeTitle")?.value.trim();
+let desc=document.getElementById("adminChallengeDesc")?.value.trim();
+let rewardXP=Number(document.getElementById("adminChallengeXP")?.value)||100;
+let rewardCoins=Number(document.getElementById("adminChallengeCoins")?.value)||50;
+let badge=document.getElementById("adminChallengeBadge")?.value.trim()||"Challenge Winner";
+if(!title || !desc){alert("Challenge title and description required");return;}
+weeklyChallenges.push({title,desc,rewardXP,rewardCoins,badge});
+localStorage.setItem("weeklyChallenges",JSON.stringify(weeklyChallenges));
+["adminChallengeTitle","adminChallengeDesc","adminChallengeXP","adminChallengeCoins","adminChallengeBadge"].forEach(id=>{let el=document.getElementById(id); if(el)el.value="";});
+alert("Weekly challenge added by Admin ✅");
+updateUI();
+}
+function adminDeleteChallenge(index){
+if(!confirm("Delete this challenge?"))return;
+weeklyChallenges.splice(index,1);
+localStorage.setItem("weeklyChallenges",JSON.stringify(weeklyChallenges));
+updateUI();
+}
+function renderAdminChallengeList(){
+let box=document.getElementById("adminChallengeList"); if(!box)return;
+box.innerHTML="";
+if(weeklyChallenges.length===0){box.innerHTML="<p style='color:#94a3b8'>No challenges.</p>";return;}
+weeklyChallenges.forEach((c,i)=>{box.innerHTML+=`<div class="admin-mini-list"><h3>${i+1}. ${c.title}</h3><p>${c.desc}</p><p>Reward: ${c.rewardXP} XP + ${c.rewardCoins} Coins + ${c.badge}</p><button class="small-btn delete-btn" onclick="adminDeleteChallenge(${i})">Delete</button></div>`});
+}
+function getCurrentChallenge(){
+let now=new Date();
+let weekNum=Math.floor(now.getTime()/(1000*60*60*24*7));
+let weekKey="Week "+weekNum;
+if(weeklyChallenges.length===0){return {title:"No challenge added",desc:"Admin weekly challenge add panna vendum.",rewardXP:0,rewardCoins:0,badge:"No Badge",weekKey};}
+let challenge=weeklyChallenges[weekNum % weeklyChallenges.length];
+return {...challenge,weekKey};
+}
+function updateUI(){let progress=getProgress();let rb=getRankBadge();document.getElementById("topName").innerText=profile.name;document.getElementById("profileNameShow").innerText=profile.name;document.getElementById("profileEmailShow").innerText=profile.email;if(document.getElementById("profileStudentId")){document.getElementById("profileStudentId").innerText=profile.id||"---";}document.getElementById("joinedDate").innerText=profile.joined;document.getElementById("certName").innerText=profile.name;document.getElementById("profileName").value=profile.name;document.getElementById("profileEmail").value=profile.email;document.getElementById("profilePhone").value=profile.phone;document.getElementById("enrolledCount").innerText=enrolledCourses.length;document.getElementById("completedCount").innerText=completedLessons.length;document.getElementById("progressText").innerText=progress+"%";document.getElementById("topProgress").innerText="Progress: "+progress+"%";document.getElementById("mainProgress").style.width=progress+"%";document.getElementById("quizScoreDash").innerText=quizScore;document.getElementById("xpDash").innerText=xp;document.getElementById("levelDash").innerText=level;document.getElementById("profileQuizScore").innerText=quizScore;document.getElementById("profileDailyScore").innerText=todayScore;document.getElementById("profileXP").innerText=xp;document.getElementById("profileLevel").innerText=level;if(document.getElementById("profileCoins")){document.getElementById("profileCoins").innerText=currentStudent?(currentStudent.coins||0):0;}if(document.getElementById("profileLastReward")){document.getElementById("profileLastReward").innerText=lastRewardDate||"Not claimed";}if(document.getElementById("profileBookmarkCount")){document.getElementById("profileBookmarkCount").innerText=notesBookmarks.length;}if(document.getElementById("coinsDash")){document.getElementById("coinsDash").innerText=currentStudent?(currentStudent.coins||0):0;}document.getElementById("profileRank").innerText=rb.rank;document.getElementById("profileBadge").innerText=rb.badge;document.getElementById("certQuiz").innerText=quizScore;document.getElementById("certXP").innerText=xp;document.getElementById("certLevel").innerText=level;document.getElementById("certRank").innerText=rb.rank;document.getElementById("certProgress").innerText="Current Progress: "+progress+"%";renderCourses();renderLessons();renderAdminCourses();renderAssignments();renderMyProjects();renderAdminProjects();renderProjectGallery();renderNotifications();renderChat();renderLeaderboard();renderRegisteredStudents();renderAttendance();renderAdminAnalytics();renderStudentFeedback();renderAdminFeedback();renderWeeklyChallenge();renderForum();renderCodeEditor();renderPublicPortfolio();renderDailyReward();renderBookmarks();renderTimeline();renderGoals();renderAdminTimelineList();renderAdminGoalList();renderAdminChallengeList();if(adminUnlocked){showAdminContent()}checkDailyQuiz()}
+function downloadCertificate(){if(getProgress()<100){alert("Complete all lessons to unlock certificate");return}window.print()}
+function resetProgress(){localStorage.clear();location.reload()}
+function initAuth(){
+  if(currentStudent){
+    openApp();
+  }else{
+    showLoginScreen();
+  }
+  updateUI();
+}
+initAuth();
+</script>
+</body>
+</html>
